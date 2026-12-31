@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Yumika Software monogram logo light variant">
+  <rect x="4" y="4" width="504" height="504" rx="108" fill="#FAFAFA" stroke="#111113" stroke-opacity="0.14" stroke-width="8"/>
+  <!-- Continuous left arm + vertical stem (Swiss mitered 48px beam) -->
+  <polygon fill="#111113" points="118,112 178,112 280,266 280,400 232,400 232,276"/>
+  <!-- Cantilevered right arm with 22px vertical joinery slot -->
+  <polygon fill="#111113" points="334,112 394,112 302,248 302,158"/>
+  <!-- Deep emerald precision keystone aligned to top baseline & stem axis -->
+  <rect x="236" y="112" width="40" height="40" fill="#047857"/>
+</svg>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google-site-verification" content="t8HAJxHmUe7daGLqT-egTyppQe9xxe_OS0xvkhEYVcE" />
+  <title>DompetKu: Catatan Keuangan Offline, Tanpa Iklan & Privat</title>
+  <meta name="description" content="DompetKu: Catatan Keuangan, aplikasi Android pencatat keuangan pribadi 100% offline, tanpa iklan, tanpa paywall data, dilengkapi Share Struk WhatsApp, Widget Layar Utama, dan Cadangan Google Drive pribadi.">
+  <meta name="theme-color" content="#064e3b">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yumikasoftware.com/dompetku/">
+  <meta property="og:title" content="DompetKu: Catatan Keuangan (Offline, Tanpa Iklan & Privat)">
+  <meta property="og:description" content="Catat pemasukan, pengeluaran, transfer, tabungan, anggaran & bukti transfer WhatsApp secara cepat. Gratis tanpa iklan, 0 server pengembang.">
+  <meta property="og:image" content="https://yumikasoftware.com/dompetku/assets/og-banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DompetKu: Catatan Keuangan (Offline, Tanpa Iklan & Privat)">
+  <meta name="twitter:description" content="Aplikasi Android pencatat keuangan pribadi yang cepat, lengkap, dan benar-benar milik Anda. Install Closed Testing Google Play sekarang.">
+  <meta name="twitter:image" content="https://yumikasoftware.com/dompetku/assets/og-banner.png">
+
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="canonical" href="https://yumikasoftware.com/dompetku/">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "DompetKu: Catatan Keuangan",
+      "operatingSystem": "Android",
+      "applicationCategory": "FinanceApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IDR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Yumika Software",
+        "url": "https://yumikasoftware.com"
+      },
+      "url": "https://yumikasoftware.com/dompetku/",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.yumikasoftware.dompetku"
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">Loncat ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="DompetKu Home">
+        <img class="brand-icon" src="assets/icon.png" alt="Logo DompetKu" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">DompetKu</span>
+          <span class="brand-studio">Yumika Software</span>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navigasi Utama">
+        <a href="#features" data-i18n="nav_features">Fitur</a>
+        <a href="#waitlist" data-i18n="nav_waitlist">Coba Sekarang</a>
+        <a href="#privacy" data-i18n="nav_privacy">Privasi</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Ganti bahasa / Switch language">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20"></path>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-toggle-label">EN</span>
+        </button>
+        <a id="header-waitlist-btn" class="btn btn-primary btn-sm header-cta" href="#waitlist" data-i18n="header_cta">Coba Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-eyebrow" data-i18n="hero_eyebrow">Android • Closed Testing Live</span>
+          <h1 data-i18n="hero_title">Catatan keuangan pribadi yang cepat, lengkap, dan benar-benar milik Anda.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            100% gratis, tanpa iklan yang mengganggu saat mencatat, tanpa paywall riwayat atau backup, dan tanpa server pengembang. Dilengkapi Bagikan Struk dari WhatsApp, Widget Layar Utama, dan Cadangan Google Drive pribadi.
+          </p>
+
+          <div class="hero-ctas">
+            <a id="hero-waitlist-btn" class="btn btn-primary" href="#waitlist">
+              <span data-i18n="hero_cta_primary">Install via Play Store (1 Menit)</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a id="hero-telegram-btn" class="btn btn-secondary" href="https://t.me/+gbmaSPa3HYc2Njll" target="_blank" rel="noopener noreferrer">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+              <span data-i18n="hero_cta_secondary">Grup Telegram (Opsional)</span>
+            </a>
+          </div>
+          <p class="hero-note" data-i18n="hero_note">
+            Gratis, 0 iklan, langsung bisa di-install sekarang lewat 3 langkah singkat (Google Group + Play Store).
+          </p>
+
+          <div class="hero-specs">
+            <span class="hero-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span data-i18n="spec_no_ads">0 Iklan</span>
+            </span>
+            <span class="hero-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span data-i18n="spec_offline">100% Offline-First</span>
+            </span>
+            <span class="hero-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span data-i18n="spec_no_tracker">0 Pelacak & Heatmap</span>
+            </span>
+            <span class="hero-spec-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+              <span data-i18n="spec_size">~11 MB Ringan</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-stage">
+            <img id="hero-preview-img" src="assets/screenshots/01_beranda_promo.png" alt="Tampilan Beranda DompetKu" width="540" height="960" fetchpriority="high">
+          </div>
+          <div class="hero-preview-nav" role="tablist" aria-label="Pratinjau cepat">
+            <button type="button" class="preview-chip active" data-hero-img="assets/screenshots/01_beranda_promo.png" data-i18n="chip_home">Beranda</button>
+            <button type="button" class="preview-chip" data-hero-img="assets/screenshots/02_transaksi_catat_cepat_promo.png" data-i18n="chip_transactions">Transaksi</button>
+            <button type="button" class="preview-chip" data-hero-img="assets/screenshots/03_wawasan_kesehatan_promo.png" data-i18n="chip_insights">Wawasan</button>
+            <button type="button" class="preview-chip" data-hero-img="assets/screenshots/06_asisten_ai_promo.png" data-i18n="chip_ocr">OCR & AI</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Pillars -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label" data-i18n="why_label">Kenapa DompetKu?</span>
+          <h2 data-i18n="why_title">Dibangun untuk mengatasi keluhan terbesar aplikasi keuangan</h2>
+          <p data-i18n="why_subtitle">Tanpa iklan video yang memotong alur catat belanja, tanpa menyandera riwayat transaksi Anda sendiri.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="m4.9 4.9 14.2 14.2"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="pillar1_title">0 Iklan Selamanya</h3>
+            <p data-i18n="pillar1_desc">Catat kopi, makan siang, atau transfer dalam hitungan detik tanpa pop-up atau iklan video 15 detik yang mengganggu.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="pillar2_title">0 Paywall Data & Backup</h3>
+            <p data-i18n="pillar2_desc">Lihat seluruh riwayat tahunan, export Excel/CSV/PDF, dan cadangkan ke Google Drive pribadi Anda gratis tanpa langganan.</p>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="pillar3_title">Privat Tanpa Server Developer</h3>
+            <p data-i18n="pillar3_desc">Semua catatan tersimpan lokal di HP Anda. Kami tidak menanam SDK analitik, pelacak, atau perekam layar pihak ketiga.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Feature Showcase -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label" data-i18n="feat_label">Eksplorasi Fitur</span>
+          <h2 data-i18n="feat_title">Ringkas dipakai harian, lengkap untuk portofolio</h2>
+          <p data-i18n="feat_subtitle">Pilih fitur di bawah untuk melihat tampilan asli DompetKu (menggunakan Mode Demo aman tanpa data pribadi).</p>
+        </div>
+
+        <div class="showcase-grid">
+          <div id="feature-tabs" class="feature-tabs" role="tablist" aria-label="Daftar fitur DompetKu">
+            <button type="button" class="feature-tab active" role="tab" aria-selected="true" data-index="0">
+              <span class="feature-tab-title" data-i18n="tab0_title">Beranda, Arus Kas & Input Cepat</span>
+              <span class="feature-tab-desc" data-i18n="tab0_desc">Pantau Kekayaan Bersih, catat 1 baris atau suara Bahasa Indonesia (0 izin mikrofon), plus tombol sembunyikan saldo.</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-index="1">
+              <span class="feature-tab-title" data-i18n="tab1_title">Transaksi, Net Harian & Share QRIS</span>
+              <span class="feature-tab-desc" data-i18n="tab1_desc">Selisih harian (pemasukan dikurangi pengeluaran) di header tanggal, transfer biaya admin fleksibel, dan terima share bukti QRIS dari WhatsApp.</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-index="2">
+              <span class="feature-tab-title" data-i18n="tab2_title">Wawasan & Skor Kesehatan Keuangan</span>
+              <span class="feature-tab-desc" data-i18n="tab2_desc">Skor kesehatan otomatis, tren 6 siklus terakhir, dan ringkasan kebiasaan belanja langsung dari data lokal Anda.</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-index="3">
+              <span class="feature-tab-title" data-i18n="tab3_title">Anggaran, Rollover & Langganan</span>
+              <span class="feature-tab-desc" data-i18n="tab3_desc">Batas belanja per kategori, rollover sisa, peringatan 80% dan 100%, serta pelacak tagihan rutin dan cicilan.</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-index="4">
+              <span class="feature-tab-title" data-i18n="tab4_title">Portofolio 10 Tipe Tabungan & Aset</span>
+              <span class="feature-tab-desc" data-i18n="tab4_desc">Kelola Tabungan, Deposito/SBN, Reksadana, Emas (gram), Valas, hingga Saham/ETF lengkap dengan grafik alokasi dan Nilai vs Modal.</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-index="5">
+              <span class="feature-tab-title" data-i18n="tab5_title">Scan Struk Offline & 4 AI BYOK</span>
+              <span class="feature-tab-desc" data-i18n="tab5_desc">Baca struk belanja dan QRIS secara offline dengan mode Hemat Token, plus opsi Gemini, OpenAI, Claude, atau DeepSeek memakai kunci pribadi.</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-index="6">
+              <span class="feature-tab-title" data-i18n="tab6_title">Widget Layar Utama & Pengingat Lokal</span>
+              <span class="feature-tab-desc" data-i18n="tab6_desc">Widget Catat Cepat (4×1) dan Ringkasan Hari Ini (4×2) dengan sensor privasi otomatis, serta pengingat tagihan H-3, H-1, dan Hari-H.</span>
+            </button>
+            <button type="button" class="feature-tab" role="tab" aria-selected="false" data-index="7">
+              <span class="feature-tab-title" data-i18n="tab7_title">Cadangan Drive Pribadi & Export Lengkap</span>
+              <span class="feature-tab-desc" data-i18n="tab7_desc">Cadangan lokal dan Google Drive pribadi (terenkripsi opsional), export Excel, CSV, PDF bulanan, serta integrasi Bot Telegram opsional.</span>
+            </button>
+          </div>
+
+          <div class="showcase-display">
+            <div class="showcase-phone">
+              <img id="showcase-img" src="assets/screenshots/01_beranda_promo.png" alt="Beranda DompetKu" width="540" height="960" loading="lazy">
+            </div>
+            <p id="showcase-caption" class="showcase-caption" data-i18n="tab0_caption">Tampilan Beranda dengan Kekayaan Bersih, arus kas siklus, dan pencatatan cepat.</p>
+          </div>
+        </div>
+
+        <div class="latest-strip">
+          <div class="latest-strip-head">
+            <span class="latest-tag" data-i18n="latest_tag">Fitur Unggulan</span>
+            <h3 data-i18n="latest_title">Makin praktis untuk penggunaan sehari-hari</h3>
+          </div>
+          <div class="latest-grid">
+            <div class="latest-item">
+              <h4 data-i18n="new1_title">Bagikan dari WhatsApp</h4>
+              <p data-i18n="new1_desc">Kirim foto struk, screenshot QRIS/m-Banking, atau teks chat langsung ke DompetKu untuk diisi otomatis.</p>
+            </div>
+            <div class="latest-item">
+              <h4 data-i18n="new2_title">2 Widget Layar Utama</h4>
+              <p data-i18n="new2_desc">Widget Catat Cepat (4×1) dan Ringkasan Hari Ini (4×2) lengkap dengan sensor privasi otomatis.</p>
+            </div>
+            <div class="latest-item">
+              <h4 data-i18n="new3_title">Pusat Pengingat Lokal</h4>
+              <p data-i18n="new3_desc">Pengingat catat sesuai hari pilihan, tagihan H-3/H-1/Hari-H, dan batas anggaran 100% tanpa Telegram.</p>
+            </div>
+            <div class="latest-item">
+              <h4 data-i18n="new4_title">Cadangan Google Drive</h4>
+              <p data-i18n="new4_desc">Opsional simpan otomatis ke ruang pribadi di Drive Anda sendiri, lengkap dengan kunci kata sandi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closed Testing 3-Step Instant Access -->
+    <section id="waitlist" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label" data-i18n="wl_label">Closed Testing • Aktif Sekarang</span>
+          <h2 data-i18n="wl_title">Install DompetKu di Google Play dalam 1 menit</h2>
+          <p data-i18n="wl_subtitle">Akses Closed Testing Google Play sudah resmi live. Tidak perlu menunggu ditambah manual lagi: cukup ikuti 3 klik berikut memakai akun Gmail yang sama.</p>
+        </div>
+
+        <div class="waitlist-grid">
+          <article class="track-card track-card-primary">
+            <div>
+              <span class="track-kicker" data-i18n="t1_kicker">Jalur Instan • Tanpa Menunggu</span>
+              <h3 data-i18n="t1_title">3 Langkah Install di Google Play</h3>
+              <p data-i18n="t1_desc">Akses langsung terbuka otomatis begitu bergabung ke Google Group (setelan tanpa spam email).</p>
+              <ol class="step-list">
+                <li>
+                  <span class="step-num" aria-hidden="true">1</span>
+                  <div class="step-body">
+                    <strong data-i18n="st1_title">Gabung Google Group Tester</strong>
+                    <span data-i18n="st1_desc">Membuka izin akses Play Store secara otomatis. Tanpa spam email.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">2</span>
+                  <div class="step-body">
+                    <strong data-i18n="st2_title">Aktifkan Akses Tester (Web)</strong>
+                    <span data-i18n="st2_desc">Tekan "Menjadi penguji / Become a tester" dengan akun Gmail yang sama.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="step-num" aria-hidden="true">3</span>
+                  <div class="step-body">
+                    <strong data-i18n="st3_title">Install di Google Play Store (~11 MB)</strong>
+                    <span data-i18n="st3_desc">Mohon tetap terpasang 14 hari (bisa pakai Mode Demo di Lainnya &gt; Data &amp; Cadangan).</span>
+                  </div>
+                </li>
+              </ol>
+            </div>
+            <div class="track-actions">
+              <a id="step-group-btn" class="btn btn-primary" href="https://groups.google.com/g/dompetku-tester" target="_blank" rel="noopener noreferrer" data-i18n="st1_btn">1. Gabung Google Group</a>
+              <a id="step-optin-btn" class="btn btn-secondary" href="https://play.google.com/apps/testing/com.yumikasoftware.dompetku" target="_blank" rel="noopener noreferrer" data-i18n="st2_btn">2. Aktifkan Tester (Web)</a>
+              <a id="step-store-btn" class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.yumikasoftware.dompetku" target="_blank" rel="noopener noreferrer" data-i18n="st3_btn">3. Buka Google Play Store</a>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div>
+              <span class="track-kicker track-kicker-optional" data-i18n="t2_kicker">Opsional • Komunitas & Masukan</span>
+              <h3 data-i18n="t2_title">Grup Telegram & Form Masukan</h3>
+              <p data-i18n="t2_desc">Khusus bagi yang ingin mengikuti update fitur terbaru, diskusi singkat, atau mengirim laporan bug langsung ke developer.</p>
+              <ul class="track-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span data-i18n="t2_li1">Grup Telegram privat, nomor HP tetap tersembunyi dan bebas spam bot.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span data-i18n="t2_li2">Info update versi & ruang usul fitur selama masa uji coba 14 hari.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                  <span data-i18n="t2_li3">100% opsional, tetap bisa langsung install lewat 3 langkah di sebelah.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="track-actions">
+              <a id="waitlist-telegram-btn" class="btn btn-secondary" href="https://t.me/+gbmaSPa3HYc2Njll" target="_blank" rel="noopener noreferrer" data-i18n="t2_btn">Gabung Grup Telegram</a>
+              <a id="waitlist-feedback-btn" class="btn btn-ghost" href="https://forms.gle/Y7aFtmwzi9RnNBEr9" target="_blank" rel="noopener noreferrer" data-i18n="t2_feedback_btn">Kirim Feedback / Lapor Bug</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="waitlist-hint" data-i18n="wl_hint">Kesulitan gabung Google Group? Tetap bisa daftar manual lewat <a href="https://forms.gle/5TQbeHHY7vtNamQo6" target="_blank" rel="noopener noreferrer" style="color: var(--emerald-700); font-weight: 600; text-decoration: underline;">Form Gmail Waitlist</a>.</p>
+      </div>
+    </section>
+
+    <!-- Privacy Promise -->
+    <section id="privacy" class="section section-alt">
+      <div class="container">
+        <div class="privacy-band">
+          <div>
+            <span class="section-label" data-i18n="priv_label">Janji Privasi</span>
+            <h2 style="font-size: clamp(1.5rem, 2.8vw, 2rem); margin-bottom: 12px;" data-i18n="priv_title">Catatan uang Anda bukan barang dagangan kami</h2>
+            <p style="font-size: 0.95rem; color: var(--ink-secondary); margin-bottom: 18px;" data-i18n="priv_desc">
+              DompetKu dirancang dengan arsitektur offline-first tanpa backend pengembang, sesuai prinsip UU Pelindungan Data Pribadi (UU No. 27/2022).
+            </p>
+            <a class="btn btn-ghost btn-sm" href="/dompetku/privacy/" data-i18n="priv_link">Baca Kebijakan Privasi Lengkap</a>
+          </div>
+
+          <div class="privacy-points">
+            <div class="privacy-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14a9 3 0 0 0 18 0V5"></path><path d="M3 12a9 3 0 0 0 18 0"></path></svg>
+              <div>
+                <strong data-i18n="pp1_t">Lokal di Perangkat Anda</strong>
+                <span data-i18n="pp1_d">Database transaksi tersimpan di memori internal HP, bukan server luar.</span>
+              </div>
+            </div>
+            <div class="privacy-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+              <div>
+                <strong data-i18n="pp2_t">Drive Pribadi Masing-Masing</strong>
+                <span data-i18n="pp2_d">Hanya memakai ruang khusus aplikasi di Google Drive milik Anda sendiri (opsional).</span>
+              </div>
+            </div>
+            <div class="privacy-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <div>
+                <strong data-i18n="pp3_t">PIN, Biometrik & Blokir Screenshot</strong>
+                <span data-i18n="pp3_d">Kunci PIN & token rahasia tidak pernah ikut masuk file cadangan.</span>
+              </div>
+            </div>
+            <div class="privacy-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><path d="m2 2 20 20"></path></svg>
+              <div>
+                <strong data-i18n="pp4_t">0 SDK Pelacak / Heatmap</strong>
+                <span data-i18n="pp4_d">Tidak ada analitik pihak ketiga atau perekam layar yang mengintip angka Anda.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-label">FAQ</span>
+          <h2 data-i18n="faq_title">Pertanyaan yang sering diajukan</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q1">Apakah DompetKu benar-benar gratis dan tanpa iklan?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner" data-i18n="a1">
+                Ya. Seluruh fitur keuangan, riwayat transaksi tanpa batas, export Excel/CSV/PDF, widget, dan backup selalu gratis tanpa iklan. Dukungan biaya pengembangan murni bersifat sukarela (seperti traktir kopi).
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q2">Apakah data transaksi saya disimpan di server developer?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner" data-i18n="a2">
+                Tidak. Kami tidak mengoperasikan server penyimpan data pengguna. Jika Anda mengaktifkan Cadangan Google Drive, file tersimpan langsung di ruang tersembunyi khusus aplikasi pada akun Google Drive pribadi Anda sendiri.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q3">Kenapa harus gabung Google Group dulu sebelum buka Play Store?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner" data-i18n="a3">
+                Google Play mewajibkan akun developer baru menjalankan Closed Testing (minimal 12 akun Gmail aktif selama 14 hari berturut-turut) sebelum aplikasi tampil publik. Gabung Google Group membuka akses install otomatis tanpa menunggu input manual dan tanpa spam email (langganan grup diatur nonaktif).
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q4">Apakah saya wajib gabung Grup Telegram atau memasukkan data asli?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner" data-i18n="a4">
+                Keduanya tidak wajib. Grup Telegram bersifat 100% opsional untuk diskusi cepat. Di dalam aplikasi tersedia Mode Demo (Lainnya &gt; Data &amp; Cadangan &gt; Muat Data Contoh) supaya Anda bisa mencoba seluruh fitur tanpa memasukkan angka pribadi.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q5">Kalau ganti HP, apakah data bisa dipindahkan dengan aman?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel-inner" data-i18n="a5">
+                Bisa. Anda dapat memindahkan seluruh data gratis lewat file cadangan lokal maupun Cadangan Google Drive pribadi (lengkap dengan pratinjau isi sebelum memulihkan dan opsi kunci kata sandi).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voluntary Support (Off-App) -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="support-strip">
+          <div>
+            <h3 data-i18n="sup_title">Suka dengan misi aplikasi tanpa iklan?</h3>
+            <p data-i18n="sup_desc">
+              DompetKu dikembangkan secara independen oleh Yumika Software. Seluruh fitur keuangan akan tetap gratis selamanya. Jika merasa terbantu, Anda dapat mendukung pengembangan secara sukarela lewat SociaBuzz TRIBE.
+            </p>
+          </div>
+          <a id="support-sociabuzz-btn" class="btn btn-secondary" href="https://sociabuzz.com/yumika/tribe" target="_blank" rel="noopener noreferrer" data-i18n="sup_btn">Dukung via SociaBuzz</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <a class="brand" href="#top" aria-label="DompetKu">
+          <img class="brand-icon" src="assets/icon.png" alt="Logo DompetKu" width="32" height="32">
+          <span class="brand-text">
+            <span class="brand-name">DompetKu: Catatan Keuangan</span>
+            <span class="brand-studio">Yumika Software • Android</span>
+          </span>
+        </a>
+
+        <div class="footer-links">
+          <a href="/">Yumika Software</a>
+          <a href="https://groups.google.com/g/dompetku-tester" target="_blank" rel="noopener noreferrer" data-i18n="ft_group">Google Group Tester</a>
+          <a href="https://play.google.com/apps/testing/com.yumikasoftware.dompetku" target="_blank" rel="noopener noreferrer" data-i18n="ft_optin">Opt-in Play Store</a>
+          <a href="https://forms.gle/Y7aFtmwzi9RnNBEr9" target="_blank" rel="noopener noreferrer" data-i18n="ft_feedback">Form Feedback</a>
+          <a href="https://t.me/+gbmaSPa3HYc2Njll" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a href="/dompetku/privacy/" data-i18n="ft_privacy">Kebijakan Privasi</a>
+          <a href="mailto:support@yumikasoftware.com">support@yumikasoftware.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Yumika Software. <span data-i18n="ft_rights">Dibuat dengan fokus privasi & kecepatan.</span></span>
+        <span data-i18n="ft_note">Offline-first • 0 Iklan • Tanpa server pengembang</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
