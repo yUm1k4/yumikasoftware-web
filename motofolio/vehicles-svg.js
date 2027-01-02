@@ -2,35 +2,40 @@
   "use strict";
 
   /**
-   * Hand-crafted technical side-profile vehicle SVGs & maintenance presets.
-   * Follows strict 3-weight drafting hierarchy:
-   *   .veh-sil    (1.8px) outer silhouette & tires
-   *   .veh-part   (1.1px) suspension, drivetrain, glass, rotors
-   *   .veh-guide  (0.7px) calibration lines, spokes, battery cell dividers
-   * All brand-neutral to avoid trademark clutter in global EN/ID listings.
+   * Technical side-profile vehicle SVGs & sample maintenance items.
+   * Brand-neutral silhouettes designed with a 3-weight drafting hierarchy:
+   *   .veh-body / .veh-sil (1.8px) outer shell & tires
+   *   .veh-part            (1.1px) drivetrain, glass, rotors, mirrors
+   *   .veh-guide           (0.8px) calibration lines, spokes, cell dividers
+   *
+   * Each item includes:
+   *   - shortName: compact pill label displayed directly on the diagram
+   *   - pin: non-overlapping { x, y } percentage inside the 640x270 viewBox
+   *   - lastDate: sample last-changed date (strictly localized EN/ID)
+   *   - warranty: optional active warranty label for the Shop Card view
    */
   window.MOTOFOLIO_VEHICLES = {
     scooter: {
       id: "scooter",
       baseOdo: 15600,
       velocity: 38,
-      unit: "km/L",
-      baseline: 44.2,
-      fuelType: "ice",
-      label: { en: "Scooter 160 Matic", id: "Skutik 160 Matic" },
+      label: { en: "Scooter 160 CVT", id: "Skutik 160 Matic" },
       shortLabel: { en: "Scooter 160", id: "Skutik 160" },
       spec: { en: "160cc CVT · 38 km/day avg", id: "160cc CVT · 38 km/hari" },
       ariaLabel: {
-        en: "Technical side profile diagram of a 160cc automatic scooter with interactive service component pins",
-        id: "Diagram profil samping teknis skutik matic 160cc dengan titik komponen servis interaktif",
+        en: "Technical side profile diagram of a 160cc automatic scooter with labeled interactive service pins",
+        id: "Diagram profil samping teknis skutik matic 160cc dengan label titik komponen servis interaktif",
       },
       warrantyCard: {
         item: { en: "Battery (12V AGM)", id: "Aki (12V AGM)" },
-        meta: { en: "Replaced at 14,100 km · Receipt attached", id: "Ganti di 14.100 km · Struk tersimpan" },
+        meta: {
+          en: "Replaced at 14,100 km · Receipt saved",
+          id: "Ganti di 14.100 km · Foto struk tersimpan",
+        },
         valid: { en: "WARRANTY UNTIL AUG 2027", id: "GARANSI HINGGA AGU 2027" },
       },
       svg: `
-        <svg viewBox="0 0 640 270" role="img" class="veh-svg" aria-label="Scooter 160 Matic technical profile">
+        <svg viewBox="0 0 640 270" role="img" class="veh-svg" aria-label="Scooter 160 technical profile">
           <line x1="36" y1="228" x2="604" y2="228" class="veh-guide"/>
           <line x1="158" y1="228" x2="158" y2="236" class="veh-guide"/>
           <line x1="476" y1="228" x2="476" y2="236" class="veh-guide"/>
@@ -81,39 +86,59 @@
           kind: "distance",
           interval: 2500,
           lastOdo: 15600,
+          lastDate: { en: "Dec 29, 2026", id: "29 Des 2026" },
           severeAffected: true,
-          pin: { x: 56.9, y: 65.2 },
+          pin: { x: 52.0, y: 50.0 },
+          shortName: { en: "Oil", id: "Oli" },
           name: { en: "Engine oil (10W-30)", id: "Oli mesin (10W-30)" },
-          note: { en: "Recommended 2,500 km normal / 1,875 km heavy city traffic", id: "Rekomendasi 2.500 km normal / 1.875 km macet berat" },
+          note: {
+            en: "2,500 km normal / 1,875 km heavy city traffic",
+            id: "2.500 km normal / 1.875 km macet berat",
+          },
         },
         {
           id: "cvt",
           kind: "distance",
           interval: 6000,
           lastOdo: 12600,
+          lastDate: { en: "Oct 12, 2026", id: "12 Okt 2026" },
           severeAffected: true,
-          pin: { x: 67.5, y: 67.4 },
+          pin: { x: 70.5, y: 74.5 },
+          shortName: { en: "CVT", id: "CVT" },
           name: { en: "CVT clean & gear oil", id: "Servis CVT & oli gardan" },
-          note: { en: "Belt dust check, rollers, and final drive oil", id: "Cek v-belt, roller, dan oli gardan" },
+          note: {
+            en: "Belt dust check, rollers, and final drive oil",
+            id: "Cek v-belt, roller, kampas ganda & oli gardan",
+          },
         },
         {
           id: "brakes",
           kind: "distance",
           interval: 10000,
           lastOdo: 9600,
+          lastDate: { en: "Jul 19, 2026", id: "19 Jul 2026" },
           severeAffected: false,
-          pin: { x: 24.4, y: 67.8 },
+          pin: { x: 24.5, y: 69.5 },
+          shortName: { en: "Brakes", id: "Rem" },
           name: { en: "Front brake pads", id: "Kampas rem depan" },
-          note: { en: "Single-piston caliper pad thickness check", id: "Cek ketebalan kampas cakram depan" },
+          note: {
+            en: "Pad thickness and caliper rotor inspection",
+            id: "Cek ketebalan kampas cakram depan",
+          },
         },
         {
           id: "doc",
           kind: "time",
           intervalDays: 365,
           daysLeftAtBase: 56,
-          pin: { x: 82.0, y: 51.0 },
-          name: { en: "Annual Registration / MOT", id: "Pajak STNK Tahunan" },
-          note: { en: "Local alert 30 days and 7 days before due date", id: "Pengingat lokal H-30 dan H-7 jatuh tempo" },
+          lastDate: { en: "Feb 27, 2026", id: "27 Feb 2026" },
+          pin: { x: 83.0, y: 39.0 },
+          shortName: { en: "Reg.", id: "STNK" },
+          name: { en: "Annual Registration / Tax", id: "Pajak STNK Tahunan" },
+          note: {
+            en: "Local reminder 30 days and 7 days before due",
+            id: "Pengingat lokal H-30 dan H-7 sebelum jatuh tempo",
+          },
         },
       ],
     },
@@ -122,20 +147,20 @@
       id: "sport",
       baseOdo: 21400,
       velocity: 32,
-      unit: "km/L",
-      baseline: 31.5,
-      fuelType: "ice",
       label: { en: "Sport 250", id: "Sport 250" },
       shortLabel: { en: "Sport 250", id: "Sport 250" },
       spec: { en: "250cc Chain · 32 km/day avg", id: "250cc Rantai · 32 km/hari" },
       ariaLabel: {
-        en: "Technical side profile diagram of a 250cc sport motorcycle with interactive service component pins",
-        id: "Diagram profil samping teknis motor sport 250cc dengan titik komponen servis interaktif",
+        en: "Technical side profile diagram of a 250cc sport motorcycle with labeled interactive service pins",
+        id: "Diagram profil samping teknis motor sport 250cc dengan label titik komponen servis interaktif",
       },
       warrantyCard: {
         item: { en: "Drive chain kit (520 O-ring)", id: "Paket rantai & gir (520 O-ring)" },
-        meta: { en: "Installed at 16,400 km · Receipt attached", id: "Pasang di 16.400 km · Struk tersimpan" },
-        valid: { en: "LIFESPAN +18% VS PRIOR SET", id: "UMUR +18% DARI SET SEBELUMNYA" },
+        meta: {
+          en: "Installed at 16,400 km · Receipt saved",
+          id: "Pasang di 16.400 km · Foto struk tersimpan",
+        },
+        valid: { en: "LIFESPAN +18% VS PRIOR SET", id: "UMUR +18% DARI SET LAMA" },
       },
       svg: `
         <svg viewBox="0 0 640 270" role="img" class="veh-svg" aria-label="Sport 250 technical profile">
@@ -191,39 +216,59 @@
           kind: "distance",
           interval: 3000,
           lastOdo: 20800,
+          lastDate: { en: "Dec 14, 2026", id: "14 Des 2026" },
           severeAffected: true,
-          pin: { x: 48.0, y: 71.5 },
+          pin: { x: 46.5, y: 74.0 },
+          shortName: { en: "Oil", id: "Oli" },
           name: { en: "Engine oil & filter", id: "Oli mesin & filter" },
-          note: { en: "Full synthetic 10W-40 interval adjusted for city heat", id: "Interval 10W-40 disesuaikan lalu lintas padat" },
+          note: {
+            en: "Full synthetic 10W-40 adjusted for city heat",
+            id: "Interval 10W-40 menyesuaikan panas macet kota",
+          },
         },
         {
           id: "chain",
           kind: "distance",
           interval: 8000,
           lastOdo: 16400,
+          lastDate: { en: "Aug 01, 2026", id: "1 Agu 2026" },
           severeAffected: false,
-          pin: { x: 71.5, y: 66.2 },
+          pin: { x: 74.0, y: 69.5 },
+          shortName: { en: "Chain", id: "Rantai" },
           name: { en: "Chain tension & sprocket", id: "Rantai & gir belakang" },
-          note: { en: "Check slack, tooth wear, and O-ring lubrication", id: "Cek ketegangan, keausan gigi, dan pelumas" },
+          note: {
+            en: "Check slack, tooth wear, and O-ring lube",
+            id: "Cek ketegangan, gigi gir & pelumas rantai",
+          },
         },
         {
           id: "plug",
           kind: "distance",
           interval: 8000,
           lastOdo: 15400,
+          lastDate: { en: "Jun 28, 2026", id: "28 Jun 2026" },
           severeAffected: false,
-          pin: { x: 45.5, y: 42.5 },
+          pin: { x: 44.5, y: 31.0 },
+          shortName: { en: "Plugs", id: "Busi" },
           name: { en: "Spark plugs (twin)", id: "Busi (2 silinder)" },
-          note: { en: "Gap inspection and electrode fouling check", id: "Cek celah busi dan kondisi pembakaran" },
+          note: {
+            en: "Gap inspection and electrode fouling check",
+            id: "Cek celah busi dan kondisi pembakaran",
+          },
         },
         {
           id: "doc",
           kind: "time",
           intervalDays: 365,
           daysLeftAtBase: 64,
-          pin: { x: 82.8, y: 42.6 },
-          name: { en: "Annual Registration / MOT", id: "Pajak STNK Tahunan" },
-          note: { en: "Plate renewal & inspection date reminder", id: "Pengingat jatuh tempo pajak dan pelat" },
+          lastDate: { en: "Mar 07, 2026", id: "7 Mar 2026" },
+          pin: { x: 82.0, y: 33.5 },
+          shortName: { en: "Reg.", id: "STNK" },
+          name: { en: "Annual Registration / Tax", id: "Pajak STNK Tahunan" },
+          note: {
+            en: "Registration & annual inspection reminder",
+            id: "Pengingat pajak tahunan & jadwal ganti pelat",
+          },
         },
       ],
     },
@@ -232,61 +277,71 @@
       id: "mpv",
       baseOdo: 40200,
       velocity: 45,
-      unit: "km/L",
-      baseline: 13.4,
-      fuelType: "ice",
-      label: { en: "MPV 1.5 ICE", id: "MPV 1.5 Bensin" },
+      label: { en: "Family MPV 1.5", id: "MPV Keluarga 1.5" },
       shortLabel: { en: "MPV 1.5", id: "MPV 1.5" },
-      spec: { en: "1.5L ICE · 45 km/day avg", id: "1.5L Bensin · 45 km/hari" },
+      spec: { en: "1.5L Petrol · 45 km/day avg", id: "1.5L Bensin · 45 km/hari" },
       ariaLabel: {
-        en: "Technical side profile diagram of a 1.5L family MPV car with interactive service component pins",
-        id: "Diagram profil samping teknis mobil MPV 1.5L dengan titik komponen servis interaktif",
+        en: "Technical side profile diagram of a 1.5L family MPV car with labeled interactive service pins",
+        id: "Diagram profil samping teknis mobil MPV keluarga 1.5L dengan label titik komponen servis interaktif",
       },
       warrantyCard: {
         item: { en: "Front tires (set of 2)", id: "Ban depan (sepasang)" },
-        meta: { en: "Replaced at 34,200 km · Receipt attached", id: "Ganti di 34.200 km · Struk tersimpan" },
-        valid: { en: "ALIGNMENT CHECKED 6,000 KM AGO", id: "SPOORING TERAKHIR 6.000 KM LALU" },
+        meta: {
+          en: "Replaced at 34,200 km · Receipt saved",
+          id: "Ganti di 34.200 km · Foto struk tersimpan",
+        },
+        valid: { en: "ALIGNMENT CHECKED 6,000 KM AGO", id: "SPOORING 6.000 KM LALU" },
       },
       svg: `
-        <svg viewBox="0 0 640 270" role="img" class="veh-svg" aria-label="MPV 1.5 ICE technical profile">
+        <svg viewBox="0 0 640 270" role="img" class="veh-svg" aria-label="Family MPV 1.5 technical profile">
           <line x1="36" y1="228" x2="604" y2="228" class="veh-guide"/>
           <line x1="164" y1="228" x2="164" y2="236" class="veh-guide"/>
           <line x1="482" y1="228" x2="482" y2="236" class="veh-guide"/>
           <line x1="164" y1="234" x2="482" y2="234" class="veh-guide" stroke-dasharray="4 4"/>
-          <!-- Outer Body Shell -->
-          <path d="M74 176L76 138C78 124 90 116 108 112L192 104L268 58C276 54 286 52 300 52L514 54C530 54 542 62 548 76L564 128L566 176C566 184 560 188 552 188L528 188A46 46 0 0 0 436 188L210 188A46 46 0 0 0 118 188L88 188C78 188 74 184 74 176Z" class="veh-body"/>
-          <!-- Windows -->
-          <path d="M210 104L276 64L344 64L344 106Z" class="veh-shade"/>
-          <path d="M354 64L452 64L452 106L354 106Z" class="veh-shade"/>
-          <path d="M462 64L526 65L542 106L462 106Z" class="veh-shade"/>
-          <!-- Engine Bay Outline -->
-          <rect x="108" y="124" width="76" height="40" rx="4" class="veh-guide" stroke-dasharray="4 3"/>
-          <line x1="124" y1="136" x2="170" y2="136" class="veh-guide"/>
-          <line x1="124" y1="148" x2="158" y2="148" class="veh-guide"/>
-          <!-- Headlamp & Taillamp -->
-          <path d="M78 134L104 126L100 140L76 144Z" class="veh-accent-fill"/>
-          <path d="M548 116L564 118L565 136L550 134Z" class="veh-part"/>
-          <!-- Door Seams & Handles -->
-          <line x1="212" y1="106" x2="212" y2="180" class="veh-guide"/>
-          <line x1="349" y1="64" x2="349" y2="182" class="veh-guide"/>
-          <line x1="457" y1="64" x2="457" y2="180" class="veh-guide"/>
-          <line x1="318" y1="120" x2="334" y2="120" class="veh-part"/>
-          <line x1="426" y1="120" x2="442" y2="120" class="veh-part"/>
-          <path d="M108 114L552 114" class="veh-guide"/>
-          <line x1="218" y1="168" x2="428" y2="168" class="veh-guide"/>
+          <!-- Sculpted Body Shell with Wheel Arches & Rear Spoiler -->
+          <path d="M68 176L72 142C75 123 92 112 118 107L190 98L258 58C268 52 282 49 302 49L516 51C528 51 540 55 548 64L538 71L548 80L562 126L568 164C568 178 560 186 546 187L528 187A48 48 0 0 0 436 187L210 187A48 48 0 0 0 118 187L86 187C74 187 68 183 68 176Z" class="veh-body"/>
+          <!-- Subtle Wheel Arch Flares -->
+          <path d="M112 186A54 54 0 0 1 216 186" class="veh-part"/>
+          <path d="M430 186A54 54 0 0 1 534 186" class="veh-part"/>
+          <!-- Modern Floating-Roof Greenhouse -->
+          <path d="M210 98L270 61L344 60L344 102Z" class="veh-shade"/>
+          <path d="M354 60L452 61L452 102L354 102Z" class="veh-shade"/>
+          <path d="M462 61L526 62L542 101L462 102Z" class="veh-shade"/>
+          <!-- Side Mirror -->
+          <path d="M216 96L238 92L242 104L222 108Z" class="veh-body"/>
+          <!-- Roof Rails -->
+          <path d="M286 49L294 43L498 44L508 50" class="veh-part"/>
+          <!-- Lower Bumper, Grille Intake & Skid Plate -->
+          <path d="M70 156L94 156L92 174L68 172Z" class="veh-shade"/>
+          <line x1="214" y1="176" x2="432" y2="176" class="veh-part"/>
+          <!-- Engine Bay Hint -->
+          <rect x="108" y="122" width="76" height="36" rx="4" class="veh-guide" stroke-dasharray="4 3"/>
+          <line x1="122" y1="134" x2="170" y2="134" class="veh-guide"/>
+          <line x1="122" y1="146" x2="156" y2="146" class="veh-guide"/>
+          <!-- Slim DRL Headlamp & Wraparound Taillamp -->
+          <path d="M78 128L116 118L112 128L75 135Z" class="veh-accent-fill"/>
+          <path d="M538 110L560 113L564 128L542 124Z" class="veh-part"/>
+          <!-- Character Crease, Door Seams & Flush Handles -->
+          <path d="M114 114L546 108" class="veh-guide"/>
+          <path d="M216 154L430 142" class="veh-guide"/>
+          <line x1="212" y1="102" x2="212" y2="178" class="veh-guide"/>
+          <line x1="349" y1="60" x2="349" y2="180" class="veh-guide"/>
+          <line x1="457" y1="61" x2="457" y2="176" class="veh-guide"/>
+          <line x1="316" y1="118" x2="336" y2="118" class="veh-part"/>
+          <line x1="422" y1="118" x2="442" y2="118" class="veh-part"/>
+          <!-- Fuel Door -->
+          <rect x="502" y="120" width="18" height="14" rx="2" class="veh-guide"/>
           <!-- Wheels -->
           <circle cx="164" cy="188" r="40" class="veh-wheel"/>
-          <circle cx="164" cy="188" r="25" class="veh-rim"/>
+          <circle cx="164" cy="188" r="26" class="veh-rim"/>
           <circle cx="164" cy="188" r="14" class="veh-part"/>
           <circle cx="164" cy="188" r="5" class="veh-part"/>
-          <path d="M164 163v11M141 178l10 4M150 209l7-10M178 209l-7-10M187 178l-10 4" class="veh-guide"/>
+          <path d="M164 162v12M140 178l11 4M149 209l8-11M179 209l-8-11M188 178l-11 4" class="veh-guide"/>
           <circle cx="482" cy="188" r="40" class="veh-wheel"/>
-          <circle cx="482" cy="188" r="25" class="veh-rim"/>
-          <circle cx="482" cy="188" r="13" class="veh-part"/>
+          <circle cx="482" cy="188" r="26" class="veh-rim"/>
+          <circle cx="482" cy="188" r="14" class="veh-part"/>
           <circle cx="482" cy="188" r="5" class="veh-part"/>
-          <path d="M482 163v12M459 178l11 4M468 209l7-10M496 209l-7-10M505 178l-11 4" class="veh-guide"/>
-          <!-- Roof Rail -->
-          <line x1="292" y1="47" x2="510" y2="49" class="veh-part"/>
+          <path d="M482 162v12M458 178l11 4M467 209l8-11M497 209l-8-11M506 178l-11 4" class="veh-guide"/>
         </svg>
       `,
       items: [
@@ -295,39 +350,59 @@
           kind: "distance",
           interval: 5000,
           lastOdo: 38400,
+          lastDate: { en: "Nov 18, 2026", id: "18 Nov 2026" },
           severeAffected: true,
-          pin: { x: 22.8, y: 53.5 },
+          pin: { x: 22.0, y: 40.0 },
+          shortName: { en: "Oil", id: "Oli" },
           name: { en: "Engine oil & filter", id: "Oli mesin & filter oli" },
-          note: { en: "5,000 km normal / 3,750 km stop-and-go commute", id: "5.000 km normal / 3.750 km rute macet" },
+          note: {
+            en: "5,000 km normal / 3,750 km heavy city traffic",
+            id: "5.000 km normal / 3.750 km rute macet",
+          },
         },
         {
           id: "tires",
           kind: "distance",
           interval: 10000,
           lastOdo: 34200,
+          lastDate: { en: "Aug 15, 2026", id: "15 Agu 2026" },
           severeAffected: false,
-          pin: { x: 75.3, y: 69.6 },
+          pin: { x: 75.5, y: 74.0 },
+          shortName: { en: "Tires", id: "Ban" },
           name: { en: "Tire rotation & balance", id: "Rotasi & balancing ban" },
-          note: { en: "Cross-pattern rotation for even tread wear", id: "Rotasi silang agar keausan tapak merata" },
+          note: {
+            en: "Cross-pattern rotation for even tread wear",
+            id: "Rotasi silang agar tapak ban aus merata",
+          },
         },
         {
           id: "brakes",
           kind: "distance",
           interval: 20000,
           lastOdo: 25200,
+          lastDate: { en: "Feb 04, 2026", id: "4 Feb 2026" },
           severeAffected: false,
-          pin: { x: 25.6, y: 69.6 },
+          pin: { x: 25.6, y: 74.0 },
+          shortName: { en: "Brakes", id: "Rem" },
           name: { en: "Front brake pads", id: "Kampas rem depan" },
-          note: { en: "Pad lining check and slide-pin greasing", id: "Cek sisa kampas dan pelumas pin kaliper" },
+          note: {
+            en: "Pad lining check and slide-pin greasing",
+            id: "Cek sisa kampas dan pelumasan pin kaliper",
+          },
         },
         {
           id: "doc",
           kind: "time",
           intervalDays: 365,
           daysLeftAtBase: 72,
-          pin: { x: 87.2, y: 49.0 },
-          name: { en: "Annual Registration / MOT", id: "Pajak STNK Tahunan" },
-          note: { en: "Annual renewal reminder with 5-year plate tracker", id: "Pengingat tahunan plus jadwal pelat 5 tahun" },
+          lastDate: { en: "Mar 15, 2026", id: "15 Mar 2026" },
+          pin: { x: 83.0, y: 31.0 },
+          shortName: { en: "MOT", id: "STNK" },
+          name: { en: "Registration & Inspection", id: "Pajak STNK Tahunan" },
+          note: {
+            en: "Annual renewal reminder & insurance dates",
+            id: "Pengingat pajak tahunan & jadwal pelat 5 tahun",
+          },
         },
       ],
     },
@@ -336,19 +411,19 @@
       id: "ev",
       baseOdo: 28500,
       velocity: 52,
-      unit: "km/kWh",
-      baseline: 6.1,
-      fuelType: "ev",
       label: { en: "EV Crossover 72 kWh", id: "EV Crossover 72 kWh" },
       shortLabel: { en: "EV 72 kWh", id: "EV 72 kWh" },
       spec: { en: "72 kWh · 96.4% SoH · 52 km/day", id: "72 kWh · 96,4% SoH · 52 km/hari" },
       ariaLabel: {
-        en: "Technical side profile diagram of a 72 kWh electric crossover with interactive service component pins",
-        id: "Diagram profil samping teknis EV crossover 72 kWh dengan titik komponen servis interaktif",
+        en: "Technical side profile diagram of a 72 kWh electric crossover with labeled interactive service pins",
+        id: "Diagram profil samping teknis EV crossover 72 kWh dengan label titik komponen servis interaktif",
       },
       warrantyCard: {
         item: { en: "HV Traction Battery (72 kWh)", id: "Baterai Utama HV (72 kWh)" },
-        meta: { en: "Last SoH log: 96.4% at 28,500 km", id: "Log SoH terakhir: 96,4% di 28.500 km" },
+        meta: {
+          en: "Last SoH check: 96.4% at 28,500 km",
+          id: "Cek SoH terakhir: 96,4% di 28.500 km",
+        },
         valid: { en: "8 YR / 160,000 KM COVERAGE", id: "GARANSI 8 THN / 160.000 KM" },
       },
       svg: `
@@ -398,39 +473,59 @@
           kind: "distance",
           interval: 10000,
           lastOdo: 21500,
+          lastDate: { en: "Aug 22, 2026", id: "22 Agu 2026" },
           severeAffected: true,
-          pin: { x: 35.5, y: 40.5 },
+          pin: { x: 35.5, y: 31.0 },
+          shortName: { en: "HEPA", id: "Filter AC" },
           name: { en: "Cabin HEPA filter", id: "Filter kabin HEPA" },
-          note: { en: "Shortened interval in dusty or high-pollution routes", id: "Interval diperpendek pada rute berdebu atau macet" },
+          note: {
+            en: "Shortened interval in dusty or heavy-traffic routes",
+            id: "Interval lebih pendek di rute macet & berdebu",
+          },
         },
         {
           id: "tires",
           kind: "distance",
           interval: 8000,
           lastOdo: 23500,
+          lastDate: { en: "Oct 04, 2026", id: "4 Okt 2026" },
           severeAffected: false,
-          pin: { x: 26.2, y: 69.0 },
+          pin: { x: 26.2, y: 74.0 },
+          shortName: { en: "Tires", id: "Ban EV" },
           name: { en: "EV tire rotation", id: "Rotasi ban EV" },
-          note: { en: "Higher torque load wears driven tires faster", id: "Torsi instan EV mempercepat aus ban penggerak" },
+          note: {
+            en: "Instant EV torque wears driven tires faster",
+            id: "Torsi instan EV mempercepat keausan ban",
+          },
         },
         {
           id: "hv",
           kind: "distance",
           interval: 15000,
           lastOdo: 19500,
+          lastDate: { en: "Jul 02, 2026", id: "2 Jul 2026" },
           severeAffected: false,
-          pin: { x: 50.8, y: 66.8 },
+          pin: { x: 52.0, y: 69.5 },
+          shortName: { en: "HV Pack", id: "Baterai HV" },
           name: { en: "HV battery & coolant", id: "Cek baterai HV & coolant" },
-          note: { en: "Track optional SoH% alongside public DC fast sessions", id: "Catat SoH% opsional dan riwayat fast-charging DC" },
+          note: {
+            en: "Log optional SoH% alongside home & DC fast charges",
+            id: "Catat SoH% & riwayat isi daya rumah vs DC fast",
+          },
         },
         {
           id: "doc",
           kind: "time",
           intervalDays: 365,
           daysLeftAtBase: 80,
-          pin: { x: 75.5, y: 45.2 },
+          lastDate: { en: "Mar 23, 2026", id: "23 Mar 2026" },
+          pin: { x: 76.5, y: 36.0 },
+          shortName: { en: "Reg.", id: "Pajak" },
           name: { en: "Annual EV Registration", id: "Pajak Tahunan EV" },
-          note: { en: "Annual notice & charge-tariff summary ready for export", id: "Pengingat tahunan dan ringkasan tarif isi daya" },
+          note: {
+            en: "Annual renewal reminder & tariff cost summary",
+            id: "Pengingat pajak tahunan & rekap tarif listrik",
+          },
         },
       ],
     },
