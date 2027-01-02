@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("camedit-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+      const lang = localStorage.getItem("camedit-lang");
+      if (lang === "id" || lang === "en") {
+        document.documentElement.lang = lang;
+      }
+    } catch (_) {}
+  </script>
+  <title>CamEdit: PDF Scanner &amp; OCR — Offline, Zero Ads, Edit Printed Text</title>
+  <meta name="description" content="Offline-first Android PDF scanner and in-place printed-text editor. Replace Microsoft Lens with zero ads, zero forced watermarks, 1-tap ID/KTP anti-crop security watermarks, and <200KB PDF compression.">
+  <meta name="theme-color" content="#064e3b" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1210" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="canonical" href="https://yumikasoftware.com/camedit/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yumika Software">
+  <meta property="og:title" content="CamEdit: PDF Scanner &amp; OCR — Offline, Zero Ads, Edit Printed Text">
+  <meta property="og:description" content="Scan, fix printed text with ink-fade matching, stamp anti-crop ID/KTP watermarks, and compress PDFs under 200KB — 100% offline on Android.">
+  <meta property="og:url" content="https://yumikasoftware.com/camedit/">
+  <meta property="og:image" content="https://yumikasoftware.com/camedit/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CamEdit: PDF Scanner &amp; OCR">
+  <meta name="twitter:description" content="100% offline PDF scanner, in-place printed-text editor, and 1-tap ID/KTP security watermark. Zero ads. Zero forced watermarks.">
+  <meta name="twitter:image" content="https://yumikasoftware.com/camedit/assets/og-banner.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20270102b">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CamEdit: PDF Scanner & OCR",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Android",
+    "description": "Offline-first Android PDF scanner and in-place printed-text editor with on-device ML Kit OCR, 1-tap anti-crop ID/KTP security watermarks, and exact target-KB PDF compression.",
+    "url": "https://yumikasoftware.com/camedit/",
+    "image": "https://yumikasoftware.com/camedit/assets/og-banner.png",
+    "softwareVersion": "0.4.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Yumika Software",
+      "url": "https://yumikasoftware.com/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-icon" src="./assets/icon.png" alt="CamEdit icon" width="34" height="34">
+        <span class="brand-text">
+          <span class="brand-name">CamEdit</span>
+          <span class="brand-studio">Yumika Software</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <span data-i18n="nav_menu">Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#sandbox" data-i18n="nav_sandbox">Sandbox</a></li>
+          <li><a href="#features" data-i18n="nav_features">Features</a></li>
+          <li><a href="#compare" data-i18n="nav_compare">Compare</a></li>
+          <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+          <li><a href="./privacy/" data-i18n="nav_privacy">Privacy</a></li>
+          <li><a href="./terms/" data-i18n="nav_terms">Terms</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="control-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle">
+          <span class="theme-to-dark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span class="theme-to-light" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="visually-hidden theme-to-dark" data-i18n="theme_to_dark">Switch to dark theme</span>
+          <span class="visually-hidden theme-to-light" data-i18n="theme_to_light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-badge" data-i18n="hero_badge">Offline-First · v0.4.0 Android Beta</p>
+          <h1 id="hero-heading" class="hero-title" data-i18n="hero_title">Scan, fix printed text, and export PDF — 100% offline.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Built for people switching from Microsoft Lens (retired 2026) and ad-heavy scanners. Edit typos on already-printed pages, stamp anti-crop ID watermarks, compress to exact KB limits, and keep every file strictly on your phone.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#sandbox" data-i18n="hero_cta_sandbox">Try Interactive Sandbox</a>
+            <a class="btn btn-secondary" href="#beta" data-i18n="hero_cta_beta">Request Beta Access</a>
+          </div>
+          <ul class="trust-strip">
+            <li><span aria-hidden="true">✓</span> <span data-i18n="trust_1">100% On-Device (0 Cloud Uploads)</span></li>
+            <li><span aria-hidden="true">✓</span> <span data-i18n="trust_2">0 Ads &amp; 0 Forced Watermarks</span></li>
+            <li><span aria-hidden="true">✓</span> <span data-i18n="trust_3">0 Tracker SDKs &amp; No Account</span></li>
+          </ul>
+        </div>
+
+        <aside class="hero-card" aria-label="CamEdit app summary">
+          <div class="hero-card-head">
+            <img class="hero-app-icon" src="./assets/icon.png" alt="CamEdit Origami app icon" width="56" height="56">
+            <div>
+              <h2 class="hero-card-title">CamEdit: PDF Scanner &amp; OCR</h2>
+              <p class="hero-card-sub" data-i18n="card_sub">com.yumikasoftware.camedit</p>
+            </div>
+          </div>
+          <dl class="spec-ledger">
+            <div>
+              <dt data-i18n="spec_k1">Processing</dt>
+              <dd data-i18n="spec_v1">On-device ML Kit OCR</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec_k2">Core Price</dt>
+              <dd data-i18n="spec_v2">Free Forever ($0)</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec_k3">Forced Watermark</dt>
+              <dd data-i18n="spec_v3">Never</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec_k4">Paper Sizes</dt>
+              <dd data-i18n="spec_v4">A4 · F4/Folio · Letter</dd>
+            </div>
+            <div>
+              <dt data-i18n="spec_k5">Backup Policy</dt>
+              <dd data-i18n="spec_v5">allowBackup=false (local)</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Document Sandbox 3-in-1 -->
+    <section class="section section-muted" id="sandbox" aria-labelledby="sandbox-heading">
+      <div class="container">
+        <p class="eyebrow" data-i18n="sandbox_eyebrow">Interactive Sandbox</p>
+        <h2 id="sandbox-heading" class="section-title" data-i18n="sandbox_title">Test the core tools right in your browser.</h2>
+        <p class="section-lead" data-i18n="sandbox_lead">
+          No upload, no signup. Switch tabs below to try printed-text ink matching, target-KB compression, and 1-tap ID security watermarking using fictional sample data.
+        </p>
+
+        <div class="sandbox-shell">
+          <div class="sandbox-tablist" role="tablist" aria-label="CamEdit Interactive Sandbox">
+            <button type="button" role="tab" class="sandbox-tab" id="tab-edit" aria-selected="true" tabindex="0">
+              <span aria-hidden="true">✎</span>
+              <span data-i18n="tab_edit">Edit Printed Text</span>
+            </button>
+            <button type="button" role="tab" class="sandbox-tab" id="tab-filter" aria-selected="false" tabindex="-1">
+              <span aria-hidden="true">◐</span>
+              <span data-i18n="tab_filter">Filters &amp; Target KB</span>
+            </button>
+            <button type="button" role="tab" class="sandbox-tab" id="tab-watermark" aria-selected="false" tabindex="-1">
+              <span aria-hidden="true">🛡</span>
+              <span data-i18n="tab_watermark">ID / KTP Watermark</span>
+            </button>
+          </div>
+
+          <div class="sandbox-panels">
+            <!-- Panel 1: Edit Printed Text -->
+            <div class="sandbox-panel" role="tabpanel" aria-labelledby="tab-edit">
+              <div class="panel-body">
+                <div class="preview-stage">
+                  <div class="stage-toolbar">
+                    <span id="stage-edit-badge" class="chip-badge chip-ok" data-i18n="stage_edit_mode_after">AFTER (Edited Layer)</span>
+                    <button type="button" id="toggle-before-after" class="pill-btn" aria-pressed="false" data-i18n="btn_toggle_before">Compare Before</button>
+                  </div>
+
+                  <div class="paper-doc font-sans" id="mock-paper">
+                    <div class="paper-letterhead">
+                      <div>
+                        <div class="paper-org" data-i18n="doc_org">NORTHGATE LOGISTICS INC.</div>
+                        <div class="paper-sub" data-i18n="doc_sub">Internal Dispatch Memo · Scanned A4</div>
+                      </div>
+                      <span class="paper-sub mono">SAMPLE</span>
+                    </div>
+
+                    <div class="paper-row">
+                      <span class="paper-key" data-i18n="doc_no_label">Ref No.</span>
+                      <span><span class="paper-editable" id="preview-no">INV/2027/0841</span></span>
+                    </div>
+                    <div class="paper-row">
+                      <span class="paper-key" data-i18n="doc_date_label">Date</span>
+                      <span><span class="paper-editable" id="preview-date">02 Jan 2027</span></span>
+                    </div>
+                    <div class="paper-row">
+                      <span class="paper-key" data-i18n="doc_to_label">Recipient</span>
+                      <span><span class="paper-editable" id="preview-to">Budi Santoso</span></span>
+                    </div>
+
+                    <p class="paper-body-copy" data-i18n="doc_body">
+                      Please confirm receipt of the quarterly inventory crate listed above prior to final warehouse sign-off. Bring this printed copy to Gate 2 for verification.
+                    </p>
+
+                    <div class="paper-sign-row">
+                      <span data-i18n="doc_sign_l">Prepared by: Operations Desk (Sample)</span>
+                      <span class="mono" data-i18n="doc_sign_r">Page 1 of 1</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="controls-col">
+                  <div class="control-block">
+                    <label class="control-label" for="edit-no-input" data-i18n="lbl_edit_no">Reference Number</label>
+                    <input class="field-input mono" id="edit-no-input" type="text" value="INV/2027/0841" maxlength="28">
+                  </div>
+                  <div class="control-block">
+                    <label class="control-label" for="edit-date-input" data-i18n="lbl_edit_date">Document Date</label>
+                    <input class="field-input" id="edit-date-input" type="text" value="02 Jan 2027" maxlength="28">
+                  </div>
+                  <div class="control-block">
+                    <label class="control-label" for="edit-to-input" data-i18n="lbl_edit_to">Recipient Name</label>
+                    <input class="field-input" id="edit-to-input" type="text" value="Budi Santoso" maxlength="32">
+                  </div>
+                  <div class="control-block">
+                    <label class="control-label" for="edit-font-select" data-i18n="lbl_font">Print Font Preset</label>
+                    <select class="field-select" id="edit-font-select">
+                      <option value="sans">Liberation Sans (Arial / Default)</option>
+                      <option value="condensed">Condensed (ID / Dense Forms)</option>
+                      <option value="serif">Liberation Serif (Times / Letters)</option>
+                      <option value="mono">Liberation Mono (Courier / Receipts)</option>
+                    </select>
+                  </div>
+                  <div class="control-block">
+                    <label class="control-label" for="ink-fade-slider">
+                      <span data-i18n="lbl_ink_fade">Ink Fade Matching</span>
+                      <span class="mono" id="ink-fade-value">24%</span>
+                    </label>
+                    <input class="brand-slider" id="ink-fade-slider" type="range" min="0" max="65" value="24">
+                  </div>
+                  <p class="sandbox-note" data-i18n="sandbox_legal_edit">
+                    Responsible use: In-place text editing is for personal typo fixes on your own documents — never for forging official, government, ID, or legal records.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Filters & Target KB -->
+            <div class="sandbox-panel" role="tabpanel" aria-labelledby="tab-filter" hidden="until-found">
+              <div class="panel-body">
+                <div class="preview-stage">
+                  <div class="stage-toolbar">
+                    <span data-i18n="stage_filter_label">Live Scan Preview</span>
+                    <span class="chip-badge chip-ok">A4 · F4/Folio · Letter</span>
+                  </div>
+
+                  <div class="filter-paper" id="mock-filter-paper" data-filter="magic">
+                    <div class="filter-paper-shadow" aria-hidden="true"></div>
+                    <div style="position:relative;z-index:1;">
+                      <strong style="font-size:0.96rem;letter-spacing:0.03em;" data-i18n="filter_doc_title">SAMPLE APPLICATION SUMMARY</strong>
+                      <div style="font-family:var(--font-mono);font-size:0.74rem;margin:0.3rem 0 0.7rem;opacity:0.78;">REF-2027-001 · 300 DPI</div>
+                      <p style="font-size:0.84rem;line-height:1.52;margin:0 0 0.6rem;" data-i18n="filter_doc_p">
+                        Uneven desk lamp shadows and warm paper tint are cleaned locally on-device. Combine with A4, F4/Folio, or Letter output presets and RC4-128 password encryption.
+                      </p>
+                      <div style="height:1px;background:currentColor;opacity:0.2;margin:0.65rem 0;"></div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+                        <span class="mono" style="font-size:0.74rem;">OCR: 99% ON-DEVICE</span>
+                        <span class="filter-stamp" data-i18n="filter_stamp">APPROVED SAMPLE</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="kb-meter" aria-live="polite">
+                    <div class="kb-meter-top">
+                      <span data-i18n="kb_meter_lbl">Estimated PDF Size</span>
+                      <strong class="mono" id="kb-size-out">184 KB</strong>
+                    </div>
+                    <div class="kb-bar-track">
+                      <div class="kb-bar-fill" id="kb-bar-fill" style="inline-size:12%;"></div>
+                    </div>
+                    <div style="margin-block-start:0.55rem;">
+                      <span id="kb-status" class="chip-badge chip-ok" data-i18n="kb_status_200">✓ Ready for strict portals (CPNS, Visa, HRD &lt; 200 KB)</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="controls-col">
+                  <div class="control-block">
+                    <span class="control-label" data-i18n="lbl_filter">Scan Filter</span>
+                    <div class="pill-group" role="group" aria-label="Scan filter">
+                      <button type="button" class="pill-btn" data-filter-btn="orig" aria-pressed="false" data-i18n="filter_orig">Original</button>
+                      <button type="button" class="pill-btn" data-filter-btn="magic" aria-pressed="true" data-i18n="filter_magic">Magic Color</button>
+                      <button type="button" class="pill-btn" data-filter-btn="bw" aria-pressed="false" data-i18n="filter_bw">B&amp;W Document</button>
+                      <button type="button" class="pill-btn" data-filter-btn="shadow" aria-pressed="false" data-i18n="filter_shadow">Shadow Removal</button>
+                    </div>
+                  </div>
+
+                  <div class="control-block">
+                    <span class="control-label" data-i18n="lbl_kb">Target PDF Size</span>
+                    <div class="pill-group" role="group" aria-label="Target PDF size">
+                      <button type="button" class="pill-btn mono" data-kb-btn="orig" aria-pressed="false" data-i18n="kb_orig">Original (2.4 MB)</button>
+                      <button type="button" class="pill-btn mono" data-kb-btn="1m" aria-pressed="false" data-i18n="kb_1m">&lt; 1 MB (912 KB)</button>
+                      <button type="button" class="pill-btn mono" data-kb-btn="500k" aria-pressed="false" data-i18n="kb_500k">&lt; 500 KB (468 KB)</button>
+                      <button type="button" class="pill-btn mono" data-kb-btn="200k" aria-pressed="true" data-i18n="kb_200k">&lt; 200 KB (184 KB)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: ID / KTP Security Watermark -->
+            <div class="sandbox-panel" role="tabpanel" aria-labelledby="tab-watermark" hidden="until-found">
+              <div class="panel-body">
+                <div class="preview-stage">
+                  <div class="stage-toolbar">
+                    <span data-i18n="stage_wm_label">Anti-Crop Dummy ID Preview</span>
+                    <span class="chip-badge chip-ok">300 DPI Front + Back</span>
+                  </div>
+
+                  <div class="id-card-frame" aria-label="Dummy ID card with live watermark preview">
+                    <div class="id-header">
+                      <strong data-i18n="id_card_hdr">SYNTHETIC SAMPLE IDENTITY CARD</strong>
+                      <span data-i18n="id_card_sub">FICTIONAL DATA FOR DEMO ONLY</span>
+                    </div>
+                    <div class="id-body">
+                      <div class="id-fields">
+                        <div class="id-num">0000-0000-0000-0000</div>
+                        <div><strong data-i18n="id_name_lbl">Name:</strong> JOHN DOE / BUDI</div>
+                        <div><strong data-i18n="id_dob_lbl">DOB:</strong> 01-01-1995</div>
+                        <div><strong data-i18n="id_addr_lbl">City:</strong> <span data-i18n="id_addr_val">Sampleville, XX 00000</span></div>
+                      </div>
+                      <div class="id-photo-box" aria-hidden="true">
+                        <span class="id-photo-label">SAMPLE</span>
+                        <svg width="56" height="58" viewBox="0 0 64 64" fill="none">
+                          <circle cx="32" cy="24" r="13" fill="#f5d0c5"/>
+                          <path d="M12 62c2-15 11-22 20-22s18 7 20 22" fill="#1e293b"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <div style="font-family:var(--font-mono);font-size:0.62rem;opacity:0.75;text-align:right;">
+                      EXP: 01/2035 · SAMPLE ONLY
+                    </div>
+
+                    <div id="wm-overlay" class="id-watermark-layer" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <div class="controls-col">
+                  <div class="control-block">
+                    <label class="control-label" for="wm-agency-input" data-i18n="lbl_wm_agency">Agency / Purpose</label>
+                    <input class="field-input mono" id="wm-agency-input" type="text" value="ACME BANK" maxlength="22">
+                  </div>
+
+                  <div class="control-block">
+                    <span class="control-label" data-i18n="lbl_wm_layout">Watermark Layout</span>
+                    <div class="pill-group" role="group" aria-label="Watermark layout">
+                      <button type="button" class="pill-btn" data-wm-layout="tiled" aria-pressed="true" data-i18n="wm_layout_tiled">Diagonal Tiled (Anti-Crop)</button>
+                      <button type="button" class="pill-btn" data-wm-layout="single" aria-pressed="false" data-i18n="wm_layout_single">Single Center Stamp</button>
+                    </div>
+                  </div>
+
+                  <div class="control-block">
+                    <span class="control-label" data-i18n="lbl_wm_color">Ink Color</span>
+                    <div class="swatch-row" role="group" aria-label="Watermark ink color">
+                      <button type="button" class="swatch-btn" data-wm-color="#b91c1c" style="background:#b91c1c;" aria-label="Red" aria-pressed="true">✓</button>
+                      <button type="button" class="swatch-btn" data-wm-color="#1e293b" style="background:#1e293b;" aria-label="Dark Slate" aria-pressed="false"></button>
+                      <button type="button" class="swatch-btn" data-wm-color="#0f766e" style="background:#0f766e;" aria-label="Teal" aria-pressed="false"></button>
+                      <button type="button" class="swatch-btn" data-wm-color="#1d4ed8" style="background:#1d4ed8;" aria-label="Blue" aria-pressed="false"></button>
+                    </div>
+                  </div>
+
+                  <div class="control-block">
+                    <label class="control-label" for="wm-opacity-slider">
+                      <span data-i18n="lbl_wm_opacity">Opacity</span>
+                      <span class="mono" id="wm-opacity-value">34%</span>
+                    </label>
+                    <input class="brand-slider" id="wm-opacity-slider" type="range" min="15" max="65" value="34">
+                  </div>
+
+                  <p class="sandbox-note" data-i18n="wm_note">
+                    Why tiled? Single corner watermarks are trivial to crop out. Diagonal tiling across the entire card deters unauthorized reuse for loans or KYC.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features" aria-labelledby="features-heading">
+      <div class="container">
+        <p class="eyebrow" data-i18n="feat_eyebrow">Capabilities</p>
+        <h2 id="features-heading" class="section-title" data-i18n="feat_title">Everything essential for paperwork, without the bloat.</h2>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">✎</div>
+            <h3 data-i18n="f1_t">In-Place Printed Text Editor</h3>
+            <p data-i18n="f1_d">Edit typos directly on scanned photos with bundled Liberation print fonts (Sans, Condensed, Serif, Mono), automatic ink-fade matching, and Undo/Redo.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">🛡</div>
+            <h3 data-i18n="f2_t">ID/KTP Front + Back &amp; Security Watermark</h3>
+            <p data-i18n="f2_d">Combine front and back cards onto a single 300 DPI printable sheet and stamp anti-crop diagonal verification watermarks in one tap.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">▤</div>
+            <h3 data-i18n="f3_t">Target-KB &amp; Unicode Searchable PDF</h3>
+            <p data-i18n="f3_d">Hit strict portal caps (&lt;200KB, &lt;500KB, &lt;1MB), choose A4, F4/Folio, or Letter, embed searchable Unicode text, and lock exports with RC4-128 passwords.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⊞</div>
+            <h3 data-i18n="f4_t">Merge, Split &amp; Private Vault</h3>
+            <p data-i18n="f4_d">Reorder pages, merge multiple scans, split pages into new documents, and lock sensitive folders behind device biometrics or PIN.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">⌕</div>
+            <h3 data-i18n="f5_t">Unbundled On-Device OCR &amp; FTS5</h3>
+            <p data-i18n="f5_d">Uses Play Services ML Kit locally so the APK stays lean while indexing every scanned document for instant offline full-text search.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon" aria-hidden="true">◈</div>
+            <h3 data-i18n="f6_t">Zero Telemetry &amp; Redacted Logs</h3>
+            <p data-i18n="f6_d">No accounts, no ads, no analytics SDKs, and allowBackup=false. Local diagnostic logs redact file paths, emails, phone numbers, and keys automatically.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Competitor Comparison -->
+    <section class="section section-muted" id="compare" aria-labelledby="compare-heading">
+      <div class="container">
+        <p class="eyebrow" data-i18n="cmp_eyebrow">Honest Comparison</p>
+        <h2 id="compare-heading" class="section-title" data-i18n="cmp_title">How CamEdit compares to popular scanners.</h2>
+        <p class="section-lead" data-i18n="cmp_lead">
+          Facts checked across public store listings and official notices in 2026–2027. Competitors excel at cloud ecosystems; CamEdit focuses on fast, offline control.
+        </p>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-heading" class="table-wrapper">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="cmp_col_feat">Feature</th>
+                <th scope="col" class="col-camedit">CamEdit</th>
+                <th scope="col">CamScanner</th>
+                <th scope="col">Adobe Scan</th>
+                <th scope="col">Microsoft Lens</th>
+                <th scope="col">vFlat Scan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" data-i18n="cmp_r1_f">Offline-First / No Login</th>
+                <td class="col-camedit" data-i18n="cmp_r1_c">✓ Yes, 100% local</td>
+                <td data-i18n="cmp_r1_cs">Account pushed</td>
+                <td data-i18n="cmp_r1_as">Adobe ID required</td>
+                <td data-i18n="cmp_r1_ml">Retired 2026 (OneDrive)</td>
+                <td data-i18n="cmp_r1_vf">Optional / Pro login</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_r2_f">Ads &amp; Forced Watermark (Free)</th>
+                <td class="col-camedit" data-i18n="cmp_r2_c">✓ None (0 ads, 0 marks)</td>
+                <td data-i18n="cmp_r2_cs">Ads + forced watermark</td>
+                <td data-i18n="cmp_r2_as">Basic free, Pro upsells</td>
+                <td data-i18n="cmp_r2_ml">Discontinued</td>
+                <td data-i18n="cmp_r2_vf">Limited free quota</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_r3_f">Edit Printed Text + Ink Fade</th>
+                <td class="col-camedit" data-i18n="cmp_r3_c">✓ Built-in on-device</td>
+                <td data-i18n="cmp_r3_cs">Paid Pro (cloud sub)</td>
+                <td data-i18n="cmp_r3_as">Needs Acrobat Pro</td>
+                <td data-i18n="cmp_r3_ml">Not available</td>
+                <td data-i18n="cmp_r3_vf">OCR text export only</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_r4_f">1-Tap ID Diagonal Watermark</th>
+                <td class="col-camedit" data-i18n="cmp_r4_c">✓ Built-in free</td>
+                <td data-i18n="cmp_r4_cs">Paid / manual</td>
+                <td data-i18n="cmp_r4_as">Paid Acrobat</td>
+                <td data-i18n="cmp_r4_ml">Not available</td>
+                <td data-i18n="cmp_r4_vf">Not available</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_r5_f">Target-KB (&lt;200KB) &amp; F4</th>
+                <td class="col-camedit" data-i18n="cmp_r5_c">✓ Built-in free</td>
+                <td data-i18n="cmp_r5_cs">Paid Pro</td>
+                <td data-i18n="cmp_r5_as">Basic / Pro</td>
+                <td data-i18n="cmp_r5_ml">Not available</td>
+                <td data-i18n="cmp_r5_vf">Basic</td>
+              </tr>
+              <tr>
+                <th scope="row" data-i18n="cmp_r6_f">Pricing Model</th>
+                <td class="col-camedit" data-i18n="cmp_r6_c">✓ Core Free Forever</td>
+                <td data-i18n="cmp_r6_cs">~$49–$59/yr sub</td>
+                <td data-i18n="cmp_r6_as">~$10/mo Acrobat Pro</td>
+                <td data-i18n="cmp_r6_ml">Retired 2026</td>
+                <td data-i18n="cmp_r6_vf">Subscription</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote" data-i18n="cmp_foot">
+          Status and pricing reflect publicly available information as of 2026–2027 and may change by each vendor.
+        </p>
+      </div>
+    </section>
+
+    <!-- Transparent Pricing -->
+    <section class="section" id="pricing" aria-labelledby="pricing-heading">
+      <div class="container">
+        <p class="eyebrow" data-i18n="price_eyebrow">Transparent Pricing</p>
+        <h2 id="pricing-heading" class="section-title" data-i18n="price_title">No weekly traps. No surprise subscriptions.</h2>
+
+        <div class="pricing-grid">
+          <div class="pricing-card featured">
+            <span class="chip-badge chip-ok" style="align-self:flex-start;" data-i18n="p1_badge">Available for Everyone</span>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.35rem;" data-i18n="p1_t">Core Scanner &amp; Editor</h3>
+            <div class="price-tag"><span class="price-num" data-i18n="p1_price" style="font-size:inherit;font-weight:inherit;color:inherit;font-family:inherit;">$0</span> <span data-i18n="p1_per">Free forever</span></div>
+            <ul class="check-list">
+              <li data-i18n="p1_li1">✓ Unlimited document &amp; ID card scans</li>
+              <li data-i18n="p1_li2">✓ Zero ads and zero forced watermarks</li>
+              <li data-i18n="p1_li3">✓ In-place printed text editor with 4 print fonts</li>
+              <li data-i18n="p1_li4">✓ Anti-crop diagonal ID/KTP security watermark</li>
+              <li data-i18n="p1_li5">✓ Target-KB compression (&lt;200KB / &lt;500KB / &lt;1MB) &amp; F4</li>
+              <li data-i18n="p1_li6">✓ Merge, split, searchable Unicode &amp; RC4-128 password PDF</li>
+            </ul>
+          </div>
+
+          <div class="pricing-card">
+            <span class="chip-badge" style="align-self:flex-start;background:var(--surface-muted);color:var(--ink-muted);border-color:var(--border-strong);" data-i18n="p2_badge">Future Roadmap</span>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.35rem;" data-i18n="p2_t">Optional Studio Support</h3>
+            <div class="price-tag"><span class="price-num" data-i18n="p2_price" style="font-size:inherit;font-weight:inherit;color:inherit;font-family:inherit;">No Sub</span> <span data-i18n="p2_per">Never required</span></div>
+            <ul class="check-list">
+              <li data-i18n="p2_li1">Optional Google Play Tips or a one-time Pro Pack later.</li>
+              <li data-i18n="p2_li2">No weekly, monthly, or auto-renewing scanner lock-in.</li>
+              <li data-i18n="p2_li3">Existing free core scanning, watermark, and PDF tools remain free.</li>
+              <li data-i18n="p2_li4">No external donation links embedded inside Android binaries.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-muted" id="faq" aria-labelledby="faq-heading">
+      <div class="container prose-container">
+        <p class="eyebrow" data-i18n="faq_eyebrow">FAQ</p>
+        <h2 id="faq-heading" class="section-title" data-i18n="faq_title">Straight answers before you install.</h2>
+
+        <div class="accordion">
+          <details>
+            <summary data-i18n="q1">Is CamEdit a replacement for Microsoft Lens?</summary>
+            <div class="faq-answer"><p data-i18n="a1">Yes. Following Microsoft Lens's 2026 retirement, CamEdit offers a familiar, fast offline workflow — capture, straighten, filter, OCR, and save PDF — without forcing OneDrive or any cloud account.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q2">Does CamEdit ever upload my ID card or documents?</summary>
+            <div class="faq-answer"><p data-i18n="a2">No. Scanning, OCR (via on-device Play Services ML Kit), filtering, text editing, watermarking, and PDF export run locally. CamEdit has no developer cloud server and sets allowBackup="false".</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q3">What is allowed with the Edit Printed Text feature?</summary>
+            <div class="faq-answer"><p data-i18n="a3">It is strictly for personal typo fixes, tidying your own notes, or urgent edits to non-official paperwork you own. Forging government IDs, diplomas, bank records, or legal documents is strictly prohibited.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q4">How do I compress a scan under 200 KB for portals?</summary>
+            <div class="faq-answer"><p data-i18n="a4">Choose the B&amp;W Document or Shadow Removal filter, then select the &lt; 200 KB preset in the Export Sheet. CamEdit tunes JPEG quality and resolution automatically before writing your PDF.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q5">Why is the app size smaller in v0.4.0?</summary>
+            <div class="faq-answer"><p data-i18n="a5">v0.4.0 migrates OCR to unbundled Google Play Services ML Kit and trims unused language packs, cutting ~15–20 MB from split APKs while keeping OCR fully on-device.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q6">When will CamEdit launch publicly on Google Play?</summary>
+            <div class="faq-answer"><p data-i18n="a6">CamEdit is currently in pre-release hardening (v0.4.0) ahead of Google Play Closed Testing via Google Group. You can join as an early Android tester below — no spam mailing list.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy-First Beta Status -->
+    <section class="section" id="beta" aria-labelledby="beta-heading">
+      <div class="container">
+        <div class="beta-panel">
+          <div>
+            <p class="eyebrow" data-i18n="beta_eyebrow">Privacy-First Beta</p>
+            <h2 id="beta-heading" class="section-title" data-i18n="beta_title">Join early Android testing — zero spam list.</h2>
+            <p class="section-lead" data-i18n="beta_lead">
+              We intentionally avoid third-party waitlist databases and email trackers. Request access to our Android Closed Testing Google Group via email, or inspect verified pre-release builds on GitHub.
+            </p>
+          </div>
+          <div class="beta-actions">
+            <a id="beta-mailto" class="btn btn-primary" href="mailto:support@yumikasoftware.com?subject=CamEdit%20v0.4.0%20Android%20Closed%20Beta%20Access%20Request" data-i18n="beta_btn_mail">Request Beta via Email</a>
+            <a class="btn btn-secondary" href="https://github.com/yUm1k4/camedit/releases" target="_blank" rel="noopener noreferrer" data-i18n="beta_btn_gh">View GitHub Pre-Releases</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0;" data-i18n="footer_copy">© 2027 Yumika Software. CamEdit is in pre-launch Android testing.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/">Yumika Software</a>
+        <a href="./privacy/" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="./terms/" data-i18n="footer_terms">Terms of Use</a>
+        <a href="mailto:support@yumikasoftware.com">support@yumikasoftware.com</a>
+        <a href="mailto:privacy@yumikasoftware.com">privacy@yumikasoftware.com</a>
+        <a href="https://github.com/yUm1k4/camedit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./app.js?v=20270102b" defer></script>
+</body>
+</html>
