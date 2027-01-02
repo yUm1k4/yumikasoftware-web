@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("motofolio-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Terms of Use — Motofolio by Yumika Software</title>
+  <meta name="description" content="Terms of Use for Motofolio by Yumika Software, covering informational maintenance disclaimers, store billing, Lifetime scope, and user data ownership.">
+  <meta name="theme-color" content="#b45309" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="canonical" href="https://yumikasoftware.com/motofolio/terms/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/icon.png" alt="" width="32" height="32" aria-hidden="true">
+        <span class="brand-text">
+          <span class="brand-name">Motofolio</span>
+          <span class="brand-studio">Yumika Software</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../" data-i18n="nav_home">Home</a></li>
+          <li><a href="../privacy/" data-i18n="nav_privacy">Privacy</a></li>
+          <li><a href="./" aria-current="page" data-i18n="nav_terms">Terms</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="control-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle">
+          <span class="theme-to-dark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span class="theme-to-light" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="visually-hidden theme-to-dark" data-i18n="theme_to_dark">Switch to dark theme</span>
+          <span class="visually-hidden theme-to-light" data-i18n="theme_to_light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="legal-page">
+    <div class="prose-container">
+      <h1 data-i18n="terms_title">Terms of Use</h1>
+      <p class="legal-meta" data-i18n="terms_meta">Effective date: December 29, 2026 · Publisher: Yumika Software · Contact: support@yumikasoftware.com</p>
+
+      <p data-i18n="terms_intro">By using the Motofolio website or mobile application provided by Yumika Software, you agree to these Terms of Use.</p>
+
+      <h2 data-i18n="terms_h1">1. Informational Maintenance Tool Only</h2>
+      <p data-i18n="terms_p1">Motofolio provides personal record-keeping, preset maintenance intervals, rolling odometer forecasts, anomaly alerts, and an offline dashboard warning-light reference for informational convenience only. It does not replace your vehicle manufacturer's owner manual, official inspection/tax agencies, or advice from a qualified mechanic. Always verify safety-critical repairs, fluid specifications, and legal renewal deadlines independently.</p>
+
+      <h2 data-i18n="terms_h2">2. User Ownership &amp; Backups</h2>
+      <p data-i18n="terms_p2">You retain full ownership of all records, photos, and PDFs you enter or export in Motofolio. Because v1.0 stores data locally on your device, you are responsible for keeping regular backups (for example, via optional encrypted Google Drive appData backup or local CSV/backup exports).</p>
+
+      <h2 data-i18n="terms_h3">3. Resale Passport PDF &amp; OCR Accuracy</h2>
+      <p data-i18n="terms_p3">Resale Passport PDFs reflect user-entered records and checksums generated at export time; Yumika Software does not independently verify vehicle condition, mileage authenticity, or workshop invoices. On-device OCR suggestions may contain errors on blurry or faded receipts and should always be reviewed before saving.</p>
+
+      <h2 data-i18n="terms_h4">4. Optional Pro Purchases &amp; Subscriptions</h2>
+      <ul>
+        <li data-i18n="terms_li1">All in-app purchases (Pro Annual subscription and Pro Lifetime one-time purchase) are billed through Google Play or the Apple App Store and subject to each store's payment and refund policies.</li>
+        <li data-i18n="terms_li2">Annual subscriptions renew automatically unless cancelled at least 24 hours before the end of the current billing period inside your Google Play or App Store account settings.</li>
+        <li data-i18n="terms_li3">Lifetime purchases cover all v1.0 local Pro features and personal Google Drive/local backup indefinitely. Any future hosted services with ongoing server costs (such as v1.1 real-time Cloud Sync or Family Garage) will be offered transparently as a separate optional add-on or annual plan without removing purchased local Lifetime features.</li>
+      </ul>
+
+      <h2 data-i18n="terms_h5">5. Acceptable Use</h2>
+      <p data-i18n="terms_p5">Do not misuse Motofolio to submit unlawful content, reverse-engineer license checks, or falsely represent a self-logged PDF export as a manufacturer- or government-certified document.</p>
+
+      <h2 data-i18n="terms_h6">6. Limitation of Liability &amp; Contact</h2>
+      <p data-i18n="terms_p6">Motofolio is provided "as is" without warranties of uninterrupted reminders (mobile OS battery restrictions may delay local notifications). To the maximum extent permitted by applicable law, Yumika Software is not liable for indirect losses, late tax fines, or mechanical failures. Questions about these terms can be sent to support@yumikasoftware.com.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin: 0;" data-i18n="footer_copy">© 2026 Yumika Software. Motofolio is in pre-launch development.</p>
+      <div class="footer-links">
+        <a href="/">Yumika Software</a>
+        <a href="../" data-i18n="nav_home">Home</a>
+        <a href="../privacy/" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="mailto:support@yumikasoftware.com">support@yumikasoftware.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

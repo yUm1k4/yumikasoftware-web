@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("motofolio-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Privacy Policy — Motofolio by Yumika Software</title>
+  <meta name="description" content="Privacy Policy for Motofolio: local-first vehicle data, zero ad SDKs, zero background location tracking, on-device OCR, and optional Google Drive appData backup.">
+  <meta name="theme-color" content="#b45309" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="canonical" href="https://yumikasoftware.com/motofolio/privacy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">
+        <img class="brand-icon" src="../assets/icon.png" alt="" width="32" height="32" aria-hidden="true">
+        <span class="brand-text">
+          <span class="brand-name">Motofolio</span>
+          <span class="brand-studio">Yumika Software</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../" data-i18n="nav_home">Home</a></li>
+          <li><a href="./" aria-current="page" data-i18n="nav_privacy">Privacy</a></li>
+          <li><a href="../terms/" data-i18n="nav_terms">Terms</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="control-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle">
+          <span class="theme-to-dark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span class="theme-to-light" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="visually-hidden theme-to-dark" data-i18n="theme_to_dark">Switch to dark theme</span>
+          <span class="visually-hidden theme-to-light" data-i18n="theme_to_light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="legal-page">
+    <div class="prose-container">
+      <h1 data-i18n="priv_title">Privacy Policy</h1>
+      <p class="legal-meta" data-i18n="priv_meta">Effective date: December 29, 2026 · Controller: Yumika Software · Contact: privacy@yumikasoftware.com</p>
+
+      <p data-i18n="priv_intro">Motofolio is developed by Yumika Software as a local-first vehicle service book, fuel/EV charging log, and document reminder application for Android and iOS. This policy explains what data is processed on your device, when optional cloud backup is used, and your rights under Indonesia's Personal Data Protection Law (UU PDP) and the GDPR.</p>
+
+      <h2 data-i18n="priv_h1">1. Data You Store in the App</h2>
+      <p data-i18n="priv_p1">Vehicle profiles, odometer readings, service records, fuel or EV charging logs, part warranties, document expiry dates, optional receipt/document photos, and notes are stored locally on your device in an internal SQLite database. Yumika Software does not operate a server that collects or reads your vehicle logs in v1.0.</p>
+
+      <h2 data-i18n="priv_h2">2. Permissions &amp; On-Device OCR</h2>
+      <ul>
+        <li data-i18n="priv_li_loc">Location / GPS: Motofolio v1.0 does not request fine or background location permissions.</li>
+        <li data-i18n="priv_li_cam">Camera &amp; Photos: Accessed only when you choose to capture or attach a receipt, odometer, or document photo via the system picker or camera intent. OCR runs on-device (Google ML Kit on-device on Android; Apple Vision on iOS). Images are never uploaded to Yumika Software or third-party AI servers.</li>
+        <li data-i18n="priv_li_notif">Notifications: Used solely for local maintenance, warranty, and document expiry reminders you configure.</li>
+        <li data-i18n="priv_li_ads">Advertising ID &amp; Trackers: Motofolio contains zero third-party advertising SDKs, behavioral analytics SDKs, or heatmap trackers.</li>
+      </ul>
+
+      <h2 data-i18n="priv_h3">3. Optional Google Drive Backup &amp; Limited Use Disclosure</h2>
+      <p data-i18n="priv_p3">If you manually enable Google Drive Backup, Motofolio requests only the non-sensitive app-specific scope (drive.appdata) to store and restore an encrypted backup file inside your own Google Drive account. Motofolio cannot see, read, or modify any other files in your Drive. Our use and transfer of information received from Google APIs adheres strictly to the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+      <h2 data-i18n="priv_h4">4. Diagnostics &amp; Bug Reports</h2>
+      <p data-i18n="priv_p4">When you voluntarily share a diagnostic summary for support, Motofolio excludes personally identifiable information (PII). Diagnostic snippets contain only app version, build channel, OS version, database schema version, anonymous record counts, and sanitized error messages. Vehicle plate numbers, VINs, costs, photos, and tokens are excluded.</p>
+
+      <h2 data-i18n="priv_h5">5. Waitlist Website</h2>
+      <p data-i18n="priv_p5">This website collects your email address, phone platform preference, vehicle types, and optional beta-testing consent only if you submit the waitlist form or email us directly. Submissions are recorded in Yumika Software's private waitlist spreadsheet solely to send Motofolio beta and launch updates and are never sold or shared for third-party marketing.</p>
+
+      <h2 data-i18n="priv_h6">6. Data Purchases &amp; Billing</h2>
+      <p data-i18n="priv_p6">Optional Pro purchases are processed exclusively by Google Play Billing or Apple StoreKit. Yumika Software never receives or stores your payment card details.</p>
+
+      <h2 data-i18n="priv_h7">7. Retention, Export &amp; Deletion Rights</h2>
+      <p data-i18n="priv_p7">You control your data directly inside the app: you may export a CSV copy, delete individual vehicles or logs, remove your Google Drive backup from Drive settings or inside the app, and revoke Google account access anytime via Google Account security settings. For waitlist deletion or privacy inquiries under UU PDP or GDPR, email privacy@yumikasoftware.com.</p>
+
+      <h2 data-i18n="priv_h8">8. Changes to This Policy</h2>
+      <p data-i18n="priv_p8">If future updates introduce opt-in features such as Cloud Sync, Family Garage, or Manual Trip GPS (v1.1+), this policy will be updated clearly before those features launch, with updated effective dates and clear consent prompts inside the app.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin: 0;" data-i18n="footer_copy">© 2026 Yumika Software. Motofolio is in pre-launch development.</p>
+      <div class="footer-links">
+        <a href="/">Yumika Software</a>
+        <a href="../" data-i18n="nav_home">Home</a>
+        <a href="../terms/" data-i18n="footer_terms">Terms of Use</a>
+        <a href="mailto:privacy@yumikasoftware.com">privacy@yumikasoftware.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+</body>
+</html>

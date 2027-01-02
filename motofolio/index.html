@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("motofolio-color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) {}
+  </script>
+  <title>Motofolio — Car, Motorcycle &amp; EV Service Book by Yumika Software</title>
+  <meta name="description" content="Private, ad-free vehicle service book, fuel and EV charging log, tax reminder, and resale PDF passport for Android and iOS.">
+  <meta name="theme-color" content="#b45309" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="512x512" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="canonical" href="https://yumikasoftware.com/motofolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yumikasoftware.com/motofolio/">
+  <meta property="og:title" content="Motofolio — Car, Motorcycle &amp; EV Service Book">
+  <meta property="og:description" content="Log maintenance, fuel or EV charging, part warranties, and tax renewals in seconds. Free for 2 vehicles, ad-free, and offline-first.">
+  <meta property="og:image" content="https://yumikasoftware.com/motofolio/assets/og-banner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Motofolio Instrument Cluster preview showing a scooter technical profile, radial service gauge, and rolling odometer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Motofolio — Car, Motorcycle &amp; EV Service Book">
+  <meta name="twitter:description" content="Log maintenance, fuel or EV charging, part warranties, and tax renewals in seconds. Free for 2 vehicles, ad-free, and offline-first.">
+  <meta name="twitter:image" content="https://yumikasoftware.com/motofolio/assets/og-banner.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Motofolio",
+    "operatingSystem": "Android, iOS",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "Offline-first vehicle service book, fuel and EV charging log, tax reminder, and resale passport PDF for motorcycles, cars, and EVs.",
+    "url": "https://yumikasoftware.com/motofolio/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Yumika Software",
+      "url": "https://yumikasoftware.com/",
+      "email": "mailto:support@yumikasoftware.com"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip_link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-icon" src="./assets/icon.png" alt="" width="32" height="32" aria-hidden="true">
+        <span class="brand-text">
+          <span class="brand-name">Motofolio</span>
+          <span class="brand-studio">Yumika Software</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#features" data-i18n="nav_features">Features</a></li>
+          <li><a href="#story" data-i18n="nav_story">How it works</a></li>
+          <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+          <li><a href="./privacy/" data-i18n="nav_privacy">Privacy</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <div class="control-group" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="id" aria-pressed="false">ID</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle">
+          <span class="theme-to-dark" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+          <span class="theme-to-light" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="visually-hidden theme-to-dark" data-i18n="theme_to_dark">Switch to dark theme</span>
+          <span class="visually-hidden theme-to-light" data-i18n="theme_to_light">Switch to light theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero Opening + Interactive Instrument Cluster Simulator -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-top">
+          <h1 data-i18n="hero_title">Your vehicle service book, built like a cockpit</h1>
+          <div class="hero-side">
+            <p class="hero-sub" data-i18n="hero_sub">Track services, fuel or EV charging, tax dates, and resale PDFs for Android and iOS. Free for 2 vehicles, ad-free, and zero background GPS.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#waitlist" data-i18n="hero_cta_primary">Join Android Beta</a>
+              <a class="btn btn-secondary" href="#cockpit" data-i18n="hero_cta_secondary">Test the odometer</a>
+            </div>
+            <p class="hero-note" data-i18n="hero_note">Pre-launch build by Yumika Software. CSV export stays free.</p>
+          </div>
+        </div>
+
+        <div class="cockpit" id="cockpit" aria-label="Interactive Motofolio service simulator">
+          <div class="cockpit-bar">
+            <div class="vehicle-switcher" role="group" aria-label="Sample vehicle selector">
+              <span class="switcher-indicator" id="switcher-indicator" aria-hidden="true"></span>
+              <button type="button" class="veh-btn" data-vehicle="scooter" aria-pressed="true" data-i18n="veh_scooter_tab">Scooter 160</button>
+              <button type="button" class="veh-btn" data-vehicle="sport" aria-pressed="false" data-i18n="veh_sport_tab">Sport 250</button>
+              <button type="button" class="veh-btn" data-vehicle="mpv" aria-pressed="false" data-i18n="veh_mpv_tab">MPV 1.5</button>
+              <button type="button" class="veh-btn" data-vehicle="ev" aria-pressed="false" data-i18n="veh_ev_tab">EV 72 kWh</button>
+            </div>
+
+            <div class="mode-toggle" role="group" aria-label="Simulator panel view">
+              <button type="button" class="mode-btn" data-mode="cluster" aria-pressed="true" data-i18n="mode_cluster">Cluster</button>
+              <button type="button" class="mode-btn" data-mode="workshop" aria-pressed="false" data-i18n="mode_workshop">Workshop Card</button>
+            </div>
+          </div>
+
+          <div class="cockpit-main">
+            <div class="veh-bay">
+              <div class="veh-bay-head">
+                <p class="veh-model" id="veh-model">Scooter 160 Matic</p>
+                <p class="veh-spec" id="veh-spec">160cc CVT · 38 km/day avg</p>
+              </div>
+
+              <div class="veh-canvas">
+                <div id="veh-svg-mount"></div>
+                <div class="veh-pins" id="veh-pins"></div>
+              </div>
+
+              <div class="veh-bay-foot">
+                <span class="veh-sample-note" data-i18n="sim_sample_note">Interactive demo · sample figures</span>
+                <span class="pin-legend">
+                  <span><i class="dot dot-ok" aria-hidden="true"></i><span data-i18n="legend_ok">OK</span></span>
+                  <span><i class="dot dot-warn" aria-hidden="true"></i><span data-i18n="legend_warn">Due soon</span></span>
+                  <span><i class="dot dot-danger" aria-hidden="true"></i><span data-i18n="legend_danger">Overdue</span></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="telemetry-bay">
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 240 194" class="gauge-svg" role="img" aria-label="Most urgent service interval gauge">
+                  <!-- Calibration Ticks -->
+                  <line x1="35" y1="183" x2="43" y2="177" class="gauge-tick"/>
+                  <line x1="21" y1="124" x2="31" y2="124" class="gauge-tick"/>
+                  <line x1="49" y1="53" x2="56" y2="60" class="gauge-tick"/>
+                  <line x1="120" y1="24" x2="120" y2="34" class="gauge-tick"/>
+                  <line x1="191" y1="53" x2="184" y2="60" class="gauge-tick"/>
+                  <line x1="219" y1="124" x2="209" y2="124" class="gauge-tick"/>
+                  <line x1="205" y1="183" x2="197" y2="177" class="gauge-tick"/>
+                  <!-- Arc track (250 deg sweep, r=86, length=375.25) -->
+                  <path d="M 49.55 173.33 A 86 86 0 1 1 190.45 173.33" class="gauge-track"/>
+                  <path d="M 49.55 173.33 A 86 86 0 1 1 190.45 173.33" class="gauge-arc" id="gauge-arc" stroke-dasharray="375.25" stroke-dashoffset="187.6"/>
+                  <!-- Needle -->
+                  <g class="gauge-needle" id="gauge-needle">
+                    <path d="M117.2 124 L120 48 L122.8 124 Z" fill="var(--ink)"/>
+                    <circle cx="120" cy="124" r="9.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+                    <circle cx="120" cy="124" r="3.2" fill="var(--accent)"/>
+                  </g>
+                </svg>
+                <div class="gauge-center-readout">
+                  <span class="gauge-status-label" id="gauge-status" data-status="ok">OK</span>
+                  <p class="gauge-caption" id="gauge-caption">Next check: Engine oil (10W-30)</p>
+                </div>
+              </div>
+
+              <div class="odo-box" aria-live="polite">
+                <span class="odo-label" data-i18n="odo_label">Simulated odometer reading</span>
+                <div class="odo-drum" id="odo-drum" aria-label="15,600 km"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cockpit-controls">
+            <div>
+              <div class="scrubber-head">
+                <label for="odo-slider" data-i18n="slider_label">Simulate distance driven since last log</label>
+                <span class="scrubber-delta" id="slider-delta">+0 km</span>
+              </div>
+              <input type="range" id="odo-slider" class="odo-slider" min="0" max="12000" step="100" value="0" aria-valuetext="0 km added">
+              <div class="quick-jumps">
+                <button type="button" class="jump-btn" data-jump="0" data-i18n="jump_reset">Reset</button>
+                <button type="button" class="jump-btn" data-jump="1500">+1,500 km</button>
+                <button type="button" class="jump-btn" data-jump="3500">+3,500 km</button>
+                <button type="button" class="jump-btn" data-jump="8000">+8,000 km</button>
+              </div>
+            </div>
+
+            <div class="severe-switch" id="severe-switch-wrap">
+              <div class="severe-copy">
+                <strong id="severe-title" data-i18n="severe_title">City traffic factor (0.75×)</strong>
+                <span data-i18n="severe_sub">Shortens oil, CVT, and filter intervals</span>
+              </div>
+              <button type="button" class="rocker" id="severe-toggle" role="switch" aria-checked="false" aria-labelledby="severe-title"></button>
+            </div>
+          </div>
+
+          <div class="cockpit-deck">
+            <div class="workshop-banner" id="workshop-banner" hidden>
+              <div>
+                <strong id="wk-card-item">Battery (12V AGM)</strong>
+                <span id="wk-card-meta">Replaced at 14,100 km · Receipt attached</span>
+              </div>
+              <span class="warranty-tag" id="wk-card-valid">WARRANTY UNTIL AUG 2027</span>
+            </div>
+
+            <div class="service-grid" id="service-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Asymmetric Product Bento -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="feat_heading">Every screen answers one ownership question</h2>
+          <p class="section-lead" data-i18n="feat_lead">Designed for the fuel pump, the workshop counter, and resale day.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="bento-copy">
+              <h3 data-i18n="b1_title">Scan receipts and odometers on your phone</h3>
+              <p data-i18n="b1_body">Local text recognition extracts cost, volume, date, and mileage into an editable preview. Photos stay off external AI servers.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="ocr-demo">
+                <div class="receipt-slip">
+                  <div><span class="receipt-hl">24/12/2026</span> · 18:14</div>
+                  <div>RON 92 · <span class="receipt-hl">28.40 L</span></div>
+                  <div>TOTAL: <span class="receipt-hl">Rp 340,800</span></div>
+                  <div>ODO: <span class="receipt-hl">42,810 km</span></div>
+                </div>
+                <div class="ocr-fields">
+                  <div class="ocr-field"><span data-i18n="ocr_f_date">Date</span><strong>24 Dec 2026</strong></div>
+                  <div class="ocr-field"><span data-i18n="ocr_f_vol">Volume</span><strong>28.40 L</strong></div>
+                  <div class="ocr-field"><span data-i18n="ocr_f_cost">Total</span><strong>Rp 340,800</strong></div>
+                  <div class="ocr-field"><span data-i18n="ocr_f_odo">Odometer</span><strong>42,810 km</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-narrow">
+            <div class="bento-copy">
+              <h3 data-i18n="b2_title">Compare real part lifespan across replacements</h3>
+              <p data-i18n="b2_body">See how long each tire, pad, or belt lasted against the previous set and keep active warranty dates handy.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="lifespan-list">
+                <div>
+                  <div class="life-row-head"><span data-i18n="life_prev">Previous brake set</span><strong>24,100 km</strong></div>
+                  <div class="life-bar"><div class="life-fill" style="width: 72%;"></div></div>
+                </div>
+                <div>
+                  <div class="life-row-head"><span data-i18n="life_curr">Current brake set</span><strong>28,400 km</strong></div>
+                  <div class="life-bar"><div class="life-fill best" style="width: 85%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-narrow">
+            <div class="bento-copy">
+              <h3 data-i18n="b3_title">Presets for scooters, cars, and EVs</h3>
+              <p data-i18n="b3_body">Track STNK 1-year/5-year, SIM, KIR, MOT, registration renewals, and separate home AC vs. public DC EV tariffs.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="preset-list">
+                <div class="preset-row"><span data-i18n="pr_r1">CVT &amp; gear oil</span><strong>6,000 km</strong></div>
+                <div class="preset-row"><span data-i18n="pr_r2">Annual STNK / MOT</span><strong>H-30 / H-7</strong></div>
+                <div class="preset-row"><span data-i18n="pr_r3">EV home vs. DC fast</span><strong>kWh · SoH%</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="bento-copy">
+              <h3 data-i18n="b4_title">Offline dashboard warning-light guide</h3>
+              <p data-i18n="b4_body">Check what red or amber cluster symbols mean without searching the web by the roadside.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="warn-grid">
+                <div class="warn-tile sev-stop">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                  <strong data-i18n="wl_i1_t">Oil pressure</strong>
+                  <span data-i18n="wl_i1_s">Stop safely and check level</span>
+                </div>
+                <div class="warn-tile sev-stop">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+                  <strong data-i18n="wl_i2_t">Coolant temp</strong>
+                  <span data-i18n="wl_i2_s">Park and let engine cool</span>
+                </div>
+                <div class="warn-tile sev-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+                  <strong data-i18n="wl_i3_t">Check engine</strong>
+                  <span data-i18n="wl_i3_s">Inspect soon if steady</span>
+                </div>
+                <div class="warn-tile sev-check">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M6 12h4M8 10v4M13 12h2"/></svg>
+                  <strong data-i18n="wl_i4_t">12V charging</strong>
+                  <span data-i18n="wl_i4_s">Test battery or alternator</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Scroll-Driven Ownership Story (1 Held Stage on desktop) -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="story_heading">Built for the full ownership cycle</h2>
+          <p class="section-lead" data-i18n="story_lead">From a quick fill-up to passing the service book to the next buyer.</p>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-steps">
+            <article class="story-step is-active" data-step-index="0">
+              <h3 data-i18n="st1_title">Log at the pump in under 5 seconds</h3>
+              <p data-i18n="st1_body">Backdate past services freely and mark missed fill-ups so tank-to-tank averages stay accurate even after a gap.</p>
+              <div class="story-inline-visual" data-i18n="st1_inline">Flag: previous_missed · weighted km/L preserved</div>
+            </article>
+
+            <article class="story-step" data-step-index="1">
+              <h3 data-i18n="st2_title">Check history before approving shop work</h3>
+              <p data-i18n="st2_body">Open the Workshop Card in one tap to see last service mileage, active warranties, and parts not yet due.</p>
+              <div class="story-inline-visual" data-i18n="st2_inline">Last battery change: 14,100 km · Warranty active</div>
+            </article>
+
+            <article class="story-step" data-step-index="2">
+              <h3 data-i18n="st3_title">Forecast due dates without background GPS</h3>
+              <p data-i18n="st3_body">Rolling velocity uses recent odometer logs to estimate your km/day pace, recalibrating whenever you save a new entry.</p>
+              <div class="story-inline-visual" data-i18n="st3_inline">0 location permissions · 38 km/day rolling pace</div>
+            </article>
+
+            <article class="story-step" data-step-index="3">
+              <h3 data-i18n="st4_title">Export a Resale Passport PDF</h3>
+              <p data-i18n="st4_body">Bundle chronological logs, odometer continuity, receipt photos, optional EV SoH%, and a SHA-256 checksum footer.</p>
+              <div class="story-inline-visual" data-i18n="st4_inline">PDF export · Receipt images · SHA-256 footer</div>
+            </article>
+          </div>
+
+          <div class="story-stage" aria-hidden="true">
+            <div class="stage-scene is-active" data-scene-index="0">
+              <div class="stage-head">
+                <span class="stage-title" data-i18n="sc0_head">Fuel &amp; Gap Catch-Up</span>
+                <span class="stage-pill">&lt; 5s</span>
+              </div>
+              <div class="stage-rows">
+                <div class="stage-row"><span data-i18n="sc0_r1">24 Dec 2026 · 42,810 km</span><strong>28.40 L · Full</strong></div>
+                <div class="stage-row"><span data-i18n="sc0_r2">16 Dec 2026 · Missed fill flag</span><strong data-i18n="sc0_r2_v">Excluded from avg</strong></div>
+                <div class="stage-row"><span data-i18n="sc0_r3">04 Dec 2026 · Backdated entry</span><strong>26.10 L · 13.4 km/L</strong></div>
+              </div>
+            </div>
+
+            <div class="stage-scene" data-scene-index="1">
+              <div class="stage-head">
+                <span class="stage-title" data-i18n="sc1_head">Workshop Anti-Upsell Card</span>
+                <span class="stage-pill" data-i18n="sc1_pill">1-tap view</span>
+              </div>
+              <div class="stage-rows">
+                <div class="stage-row"><span data-i18n="sc1_r1">Air filter (changed 15,600 km)</span><strong data-i18n="sc1_r1_v">OK · skip today</strong></div>
+                <div class="stage-row"><span data-i18n="sc1_r2">CVT clean &amp; gear oil</span><strong>3,000 km left</strong></div>
+                <div class="stage-row"><span data-i18n="sc1_r3">Battery (12V AGM)</span><strong data-i18n="sc1_r3_v">Warranty Aug 2027</strong></div>
+              </div>
+            </div>
+
+            <div class="stage-scene" data-scene-index="2">
+              <div class="stage-head">
+                <span class="stage-title" data-i18n="sc2_head">Rolling Velocity Forecast</span>
+                <span class="stage-pill" data-i18n="sc2_pill">No GPS</span>
+              </div>
+              <div class="stage-rows">
+                <div class="stage-row"><span data-i18n="sc2_r1">Recent weighted pace</span><strong>38 km / day</strong></div>
+                <div class="stage-row"><span data-i18n="sc2_r2">Next engine oil (normal)</span><strong>~66 days</strong></div>
+                <div class="stage-row"><span data-i18n="sc2_r3">With city traffic factor (0.75×)</span><strong>~49 days</strong></div>
+              </div>
+            </div>
+
+            <div class="stage-scene" data-scene-index="3">
+              <div class="stage-head">
+                <span class="stage-title" data-i18n="sc3_head">Resale Passport · PDF</span>
+                <span class="stage-pill">Pro</span>
+              </div>
+              <div class="stage-rows">
+                <div class="stage-row"><span data-i18n="sc3_r1">Odometer continuity</span><strong>28,500 km · 0 gaps</strong></div>
+                <div class="stage-row"><span data-i18n="sc3_r2">Latest EV battery SoH</span><strong>96.4%</strong></div>
+                <div class="stage-row"><span data-i18n="sc3_r3">Attached receipt archive</span><strong data-i18n="sc3_r3_v">9 entries + images</strong></div>
+              </div>
+              <div class="passport-hash">SHA-256: 9f4c2b8a…e31d7042 (illustrative preview)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Anomaly Radar Proof (Annotated Chart) -->
+    <section class="section" id="radar">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="radar_heading">Catch efficiency drops before they cost you</h2>
+          <p class="section-lead" data-i18n="radar_lead">Statistical IQR checks flag unusual tanks against your own baseline and suggest practical things to inspect first.</p>
+        </div>
+
+        <div class="radar-layout">
+          <div class="chart-frame">
+            <div class="chart-top">
+              <div>
+                <span class="chart-fig mono">11.1 km/L (-17%)</span>
+                <span class="chart-sub" data-i18n="radar_sub">Sample 8-fill fuel log · baseline 13.4 km/L</span>
+              </div>
+              <span class="stage-pill" data-i18n="radar_pill">IQR Outlier</span>
+            </div>
+
+            <svg viewBox="0 0 640 264" class="radar-svg" role="img" aria-label="Annotated fuel efficiency line chart showing seven fills near 13.4 km/L and one flagged drop to 11.1 km/L">
+              <!-- Normal IQR Band -->
+              <rect x="56" y="76" width="552" height="51" fill="var(--ok-bg)" opacity="0.72"/>
+              <line x1="56" y1="101.6" x2="608" y2="101.6" stroke="var(--ok)" stroke-width="1.2" stroke-dasharray="5 4"/>
+              <!-- Axes & Labels -->
+              <line x1="56" y1="40" x2="56" y2="230" stroke="var(--border-strong)" stroke-width="1"/>
+              <line x1="56" y1="230" x2="608" y2="230" stroke="var(--border-strong)" stroke-width="1"/>
+              <text x="48" y="48" text-anchor="end" fill="var(--ink-muted)" font-size="11" font-family="JetBrains Mono, monospace">15</text>
+              <text x="48" y="106" text-anchor="end" fill="var(--ok)" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">13.4</text>
+              <text x="48" y="160" text-anchor="end" fill="var(--ink-muted)" font-size="11" font-family="JetBrains Mono, monospace">12</text>
+              <text x="48" y="226" text-anchor="end" fill="var(--ink-muted)" font-size="11" font-family="JetBrains Mono, monospace">10</text>
+              <text x="68" y="69" fill="var(--ok)" font-size="11" font-family="JetBrains Mono, monospace" data-i18n="radar_band_label">Normal range</text>
+              <!-- Series Line -->
+              <path d="M 76 105.2 L 148 94.4 L 220 112.4 L 292 87.2 L 364 101.6 L 436 108.8 L 508 98.0 L 580 184.4" class="radar-line" id="radar-line"/>
+              <!-- Normal Dots -->
+              <circle cx="76" cy="105.2" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+              <circle cx="148" cy="94.4" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+              <circle cx="220" cy="112.4" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+              <circle cx="292" cy="87.2" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+              <circle cx="364" cy="101.6" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+              <circle cx="436" cy="108.8" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+              <circle cx="508" cy="98.0" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+              <!-- Outlier Dot & Leader Annotation -->
+              <line x1="572" y1="184.4" x2="492" y2="184.4" stroke="var(--danger)" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <circle cx="580" cy="184.4" r="7" fill="var(--danger)" stroke="var(--surface)" stroke-width="2.5"/>
+              <text x="484" y="180" text-anchor="end" fill="var(--danger)" font-size="12" font-weight="700" font-family="JetBrains Mono, monospace">11.1 km/L</text>
+              <text x="484" y="196" text-anchor="end" fill="var(--ink-muted)" font-size="11" font-family="Plus Jakarta Sans, sans-serif" data-i18n="radar_annot">Flagged drop (-17%)</text>
+              <!-- X Tick Labels -->
+              <text x="76" y="248" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="JetBrains Mono, monospace">F1</text>
+              <text x="148" y="248" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="JetBrains Mono, monospace">F2</text>
+              <text x="220" y="248" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="JetBrains Mono, monospace">F3</text>
+              <text x="292" y="248" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="JetBrains Mono, monospace">F4</text>
+              <text x="364" y="248" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="JetBrains Mono, monospace">F5</text>
+              <text x="436" y="248" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="JetBrains Mono, monospace">F6</text>
+              <text x="508" y="248" text-anchor="middle" fill="var(--ink-muted)" font-size="10.5" font-family="JetBrains Mono, monospace">F7</text>
+              <text x="580" y="248" text-anchor="middle" fill="var(--danger)" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace">F8</text>
+            </svg>
+          </div>
+
+          <ul class="radar-causes">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+              <div>
+                <strong data-i18n="rc1_t">Low tire pressure</strong>
+                <div style="color: var(--ink-muted); font-size: 0.84rem;" data-i18n="rc1_b">Under-inflated tires increase rolling resistance and fuel draw.</div>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              <div>
+                <strong data-i18n="rc2_t">Dirty air filter</strong>
+                <div style="color: var(--ink-muted); font-size: 0.84rem;" data-i18n="rc2_b">Restricted airflow often appears after dusty commuting months.</div>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 10l7-7 7 7"/></svg>
+              <div>
+                <strong data-i18n="rc3_t">Heavier traffic or load</strong>
+                <div style="color: var(--ink-muted); font-size: 0.84rem;" data-i18n="rc3_b">Switch on the 0.75× traffic factor to shorten service intervals.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tradeoffs Comparison -->
+    <section class="section" id="comparison">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="cmp_heading">How Motofolio handles common tradeoffs</h2>
+          <p class="section-lead" data-i18n="cmp_lead">Design choices based on recurring feedback in vehicle-app reviews and owner forums (checked December 2026).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="cmp_col_need">Owner priority</th>
+                <th data-i18n="cmp_col_common">Common pain in existing apps</th>
+                <th data-i18n="cmp_col_moto">Motofolio v1.0 design</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="cmp_r1_c1">Free vehicles &amp; ads</td>
+                <td data-i18n="cmp_r1_c2">Several apps cap free tier at 1 vehicle or show mid-entry ads.</td>
+                <td data-i18n="cmp_r1_c3">2 vehicles free forever with zero ads.</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r2_c1">Taking your data out</td>
+                <td data-i18n="cmp_r2_c2">Some incumbents lock CSV exports behind annual plans.</td>
+                <td data-i18n="cmp_r2_c3">CSV export stays free on every tier.</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r3_c1">Battery &amp; privacy</td>
+                <td data-i18n="cmp_r3_c2">Background GPS auto-track drains battery and logs transit trips.</td>
+                <td data-i18n="cmp_r3_c3">Zero background location permissions; odometer-driven forecasts.</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r4_c1">Platform parity</td>
+                <td data-i18n="cmp_r4_c2">Some fuel logs lock reminders on iOS or skip iOS completely.</td>
+                <td data-i18n="cmp_r4_c3">Single Flutter codebase targeting identical Android and iOS rules.</td>
+              </tr>
+              <tr>
+                <td data-i18n="cmp_r5_c1">Backdated entries</td>
+                <td data-i18n="cmp_r5_c2">Rigid sliders block pre-install service history.</td>
+                <td data-i18n="cmp_r5_c3">Enter any past date plus gap-friendly fuel catch-up flag.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Plans as Objects -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="price_heading">Store-compliant pricing</h2>
+          <p class="section-lead" data-i18n="price_lead">Indicative pre-launch pricing. Final local prices will appear inside Google Play Billing and Apple StoreKit before release.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan-card">
+            <div class="plan-head">
+              <h3 data-i18n="plan_free_name">Free</h3>
+            </div>
+            <p class="plan-price">Rp 0 / $0</p>
+            <p class="plan-period" data-i18n="plan_free_period">Forever · Zero ads</p>
+            <ul class="plan-list">
+              <li data-i18n="pf1">Up to 2 vehicles (motor, car, or EV)</li>
+              <li data-i18n="pf2">Unlimited service, fuel, EV, and tax logs</li>
+              <li data-i18n="pf3">Dual countdown reminders &amp; Workshop Card</li>
+              <li data-i18n="pf4">Offline dashboard warning-light guide</li>
+              <li data-i18n="pf5">Free CSV export &amp; Google Drive appData backup</li>
+            </ul>
+            <a class="btn btn-secondary" href="#waitlist" data-i18n="plan_cta">Join Waitlist</a>
+          </article>
+
+          <article class="plan-card recommended">
+            <div class="plan-head">
+              <h3 data-i18n="plan_yr_name">Pro Annual</h3>
+              <span class="plan-mark" data-i18n="plan_best_tag">Recommended</span>
+            </div>
+            <p class="plan-price">~$11.99–$14.99</p>
+            <p class="plan-period" data-i18n="plan_yr_period">Per year · est. Rp 79k–99k/yr (ID)</p>
+            <ul class="plan-list">
+              <li data-i18n="py1">Unlimited vehicles in one garage</li>
+              <li data-i18n="py2">Watermark-free Resale Passport PDF + receipt photos + SHA-256 footer</li>
+              <li data-i18n="py3">Cost-per-km analytics &amp; part lifespan comparisons</li>
+              <li data-i18n="py4">Unlimited on-device OCR receipt &amp; odometer scans</li>
+              <li data-i18n="py5">7-day trial with renewal reminder (when live)</li>
+            </ul>
+            <a class="btn btn-primary" href="#waitlist" data-i18n="plan_cta_yr">Request Early Access</a>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-head">
+              <h3 data-i18n="plan_lt_name">Pro Lifetime</h3>
+            </div>
+            <p class="plan-price">~$29.99–$34.99</p>
+            <p class="plan-period" data-i18n="plan_lt_period">One-time · est. Rp 179k–229k (ID)</p>
+            <ul class="plan-list">
+              <li data-i18n="pl1">All v1.0 Pro local features forever</li>
+              <li data-i18n="pl2">Private Google Drive appData backup forever</li>
+              <li data-i18n="pl3">No recurring renewal for offline ownership tools</li>
+            </ul>
+            <a class="btn btn-secondary" href="#waitlist" data-i18n="plan_cta">Join Waitlist</a>
+          </article>
+        </div>
+
+        <p class="pricing-footnote" data-i18n="price_footnote">Cloud Sync note (v1.1): real-time multi-device Cloud Sync and Family Garage carry ongoing server costs. When v1.1 ships, those hosted features will be separated as an optional cloud add-on or included in Pro Annual, without locking any existing Lifetime local features.</p>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section class="section" id="faq">
+      <div class="prose-container">
+        <div class="section-header">
+          <h2 id="faq-heading" data-i18n="faq_heading">Frequently asked questions</h2>
+        </div>
+
+        <div class="accordion" aria-labelledby="faq-heading">
+          <details>
+            <summary data-i18n="q1">How does Motofolio estimate service dates without GPS?</summary>
+            <div class="faq-body"><p data-i18n="a1">Each time you log fuel, EV charging, or a service, you record the real odometer reading (typed in seconds or scanned with on-device OCR). Motofolio calculates a weighted daily km/day average from recent entries to forecast upcoming due dates and recalibrates whenever you add a new reading.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q2">Will my data stay safe if I change phones?</summary>
+            <div class="faq-body"><p data-i18n="a2">Yes. Enable optional encrypted backup to your private Google Drive appData folder or save a local encrypted backup file anytime. CSV export is always free so you can keep a human-readable copy outside the app.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q3">When is the iOS version coming?</summary>
+            <div class="faq-body"><p data-i18n="a3">Motofolio is built from a single Flutter codebase targeting Android and iOS. Google Play launches first (starting with the 12-tester, 14-day closed beta), followed by the iOS App Store once initial stability and feedback are validated.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q4">Can I track scooters, motorcycles, and electric cars together?</summary>
+            <div class="faq-body"><p data-i18n="a4">Yes. Each vehicle keeps its own type, units (km/mi, L/gal/kWh), currency, severe-traffic interval factor, maintenance presets (including CVT/gear oil for matic scooters), and document reminders.</p></div>
+          </details>
+          <details>
+            <summary data-i18n="q5">Will you add CSV import from Drivvo, Fuelio, or Fuelly?</summary>
+            <div class="faq-body"><p data-i18n="a5">A guided CSV importer with column mapping and a dry-run preview is planned for v1.1, alongside optional Cloud Sync, Family Garage, and foreground-only Manual Trip GPS for touring riders or broken speedometers.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Waitlist & Android 12x14 Closed Beta -->
+    <section class="section" id="waitlist">
+      <div class="container waitlist-layout">
+        <div>
+          <h2 data-i18n="wl_heading">Join the waitlist or Android closed beta</h2>
+          <p class="section-lead" data-i18n="wl_lead">Motofolio v1.0 is entering Google Play Closed Testing (minimum 14 continuous days) alongside early interest tracking for iOS.</p>
+          <ul class="plan-list" style="margin-top: 1.25rem;">
+            <li data-i18n="wl_p1">Get notified once the Android testing link or iOS build opens.</li>
+            <li data-i18n="wl_p2">Optional feedback helps refine presets and reports before v1.0.0 goes public.</li>
+            <li data-i18n="wl_p3">We only use your email to send Motofolio beta and launch updates.</li>
+          </ul>
+        </div>
+
+        <form class="form-card" id="waitlist-form" method="post" novalidate>
+          <!-- OWNER NOTE: Set WAITLIST_ENDPOINT in app.js to your deployed Google Apps Script Web App /exec URL. -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="wl-website">Website</label>
+            <input type="text" id="wl-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="wl-email" data-i18n="wl_email_label">Email address</label>
+            <input type="email" id="wl-email" name="email" autocomplete="email" required placeholder="you@example.com" data-error="wl-email-error" aria-invalid="false">
+            <span id="wl-email-error" class="error-msg" data-i18n="wl_email_error">Please enter a valid email address.</span>
+          </div>
+
+          <div class="field">
+            <label for="wl-platform" data-i18n="wl_platform_label">Primary phone platform</label>
+            <select id="wl-platform" name="platform" required data-error="wl-platform-error" aria-invalid="false">
+              <option value="" data-i18n="wl_platform_choose">Choose platform…</option>
+              <option value="android">Android (Google Play)</option>
+              <option value="ios">iOS (App Store)</option>
+              <option value="both" data-i18n="wl_platform_both">Both Android and iOS</option>
+            </select>
+            <span id="wl-platform-error" class="error-msg" data-i18n="wl_platform_error">Please select your primary platform.</span>
+          </div>
+
+          <fieldset class="field">
+            <legend data-i18n="wl_vehicles_legend">Vehicles you plan to track (optional)</legend>
+            <div class="check-row">
+              <label class="check-label"><input type="checkbox" name="vehicles" value="scooter_moto"> <span data-i18n="wl_v_moto">Scooter / Motorcycle</span></label>
+              <label class="check-label"><input type="checkbox" name="vehicles" value="car"> <span data-i18n="wl_v_car">Car (ICE / Hybrid)</span></label>
+              <label class="check-label"><input type="checkbox" name="vehicles" value="ev"> <span data-i18n="wl_v_ev">Electric Vehicle (EV)</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="check-label">
+              <input type="checkbox" id="wl-tester" name="android_tester" value="yes">
+              <span data-i18n="wl_tester_label">I can help test the Android beta for 14 days on Google Play.</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="wl_submit">Join Waitlist</button>
+          <div id="wl-status" class="form-status" hidden></div>
+          <p class="form-hint" data-i18n="wl_direct">Prefer email? Write directly to support@yumikasoftware.com.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin: 0;" data-i18n="footer_copy">© 2026 Yumika Software. Motofolio is in pre-launch development.</p>
+      <div class="footer-links">
+        <a href="/">Yumika Software</a>
+        <a href="./privacy/" data-i18n="footer_privacy">Privacy Policy</a>
+        <a href="./terms/" data-i18n="footer_terms">Terms of Use</a>
+        <a href="mailto:support@yumikasoftware.com">support@yumikasoftware.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./vendor/gsap.min.js" defer></script>
+  <script src="./vendor/ScrollTrigger.min.js" defer></script>
+  <script src="./vendor/lucide.min.js" defer></script>
+  <script src="./vehicles-svg.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
